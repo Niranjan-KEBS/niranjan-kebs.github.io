@@ -21,3 +21,5 @@
 .kebs-footer__legal{display:flex;flex-wrap:wrap;gap:8px 24px}
 .kebs-footer__link--sm{font-size:0.8125rem}
 @media (max-width:960px){.kebs-footer__top{grid-template-columns:1fr}.kebs-footer__cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Room for the Kora bar (bottom right, 48 px high, 16 px from the edge) so it never covers the last row of the footer at the end of a page. */
+.k-foot{padding-bottom:64px}
