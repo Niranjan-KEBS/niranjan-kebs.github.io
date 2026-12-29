@@ -1,6 +1,13 @@
-function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new URL(o.trim(),e);return t.protocol==="https:"||t.protocol==="http:"?t.href:null}catch{return null}}var B=globalThis,D=B.ShadowRoot&&(B.ShadyCSS===void 0||B.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,se=Symbol(),ge=new WeakMap,R=class{constructor(e,t,s){if(this._$cssResult$=!0,s!==se)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=e,this.t=t}get styleSheet(){let e=this.o,t=this.t;if(D&&e===void 0){let s=t!==void 0&&t.length===1;s&&(e=ge.get(t)),e===void 0&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),s&&ge.set(t,e))}return e}toString(){return this.cssText}},K=o=>new R(typeof o=="string"?o:o+"",void 0,se),oe=(o,...e)=>{let t=o.length===1?o[0]:e.reduce((s,r,i)=>s+(n=>{if(n._$cssResult$===!0)return n.cssText;if(typeof n=="number")return n;throw Error("Value passed to 'css' function must be a 'css' function result: "+n+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(r)+o[i+1],o[0]);return new R(t,o,se)},$e=(o,e)=>{if(D)o.adoptedStyleSheets=e.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(let t of e){let s=document.createElement("style"),r=B.litNonce;r!==void 0&&s.setAttribute("nonce",r),s.textContent=t.cssText,o.appendChild(s)}},re=D?o=>o:o=>o instanceof CSSStyleSheet?(e=>{let t="";for(let s of e.cssRules)t+=s.cssText;return K(t)})(o):o;var{is:ze,defineProperty:Ve,getOwnPropertyDescriptor:qe,getOwnPropertyNames:We,getOwnPropertySymbols:Ye,getPrototypeOf:Fe}=Object,j=globalThis,ye=j.trustedTypes,Ge=ye?ye.emptyScript:"",Je=j.reactiveElementPolyfillSupport,U=(o,e)=>o,ie={toAttribute(o,e){switch(e){case Boolean:o=o?Ge:null;break;case Object:case Array:o=o==null?o:JSON.stringify(o)}return o},fromAttribute(o,e){let t=o;switch(e){case Boolean:t=o!==null;break;case Number:t=o===null?null:Number(o);break;case Object:case Array:try{t=JSON.parse(o)}catch{t=null}}return t}},ve=(o,e)=>!ze(o,e),be={attribute:!0,type:String,converter:ie,reflect:!1,useDefault:!1,hasChanged:ve};Symbol.metadata??=Symbol("metadata"),j.litPropertyMetadata??=new WeakMap;var v=class extends HTMLElement{static addInitializer(e){this._$Ei(),(this.l??=[]).push(e)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(e,t=be){if(t.state&&(t.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(e)&&((t=Object.create(t)).wrapped=!0),this.elementProperties.set(e,t),!t.noAccessor){let s=Symbol(),r=this.getPropertyDescriptor(e,s,t);r!==void 0&&Ve(this.prototype,e,r)}}static getPropertyDescriptor(e,t,s){let{get:r,set:i}=qe(this.prototype,e)??{get(){return this[t]},set(n){this[t]=n}};return{get:r,set(n){let d=r?.call(this);i?.call(this,n),this.requestUpdate(e,d,s)},configurable:!0,enumerable:!0}}static getPropertyOptions(e){return this.elementProperties.get(e)??be}static _$Ei(){if(this.hasOwnProperty(U("elementProperties")))return;let e=Fe(this);e.finalize(),e.l!==void 0&&(this.l=[...e.l]),this.elementProperties=new Map(e.elementProperties)}static finalize(){if(this.hasOwnProperty(U("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(U("properties"))){let t=this.properties,s=[...We(t),...Ye(t)];for(let r of s)this.createProperty(r,t[r])}let e=this[Symbol.metadata];if(e!==null){let t=litPropertyMetadata.get(e);if(t!==void 0)for(let[s,r]of t)this.elementProperties.set(s,r)}this._$Eh=new Map;for(let[t,s]of this.elementProperties){let r=this._$Eu(t,s);r!==void 0&&this._$Eh.set(r,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(e){let t=[];if(Array.isArray(e)){let s=new Set(e.flat(1/0).reverse());for(let r of s)t.unshift(re(r))}else e!==void 0&&t.push(re(e));return t}static _$Eu(e,t){let s=t.attribute;return s===!1?void 0:typeof s=="string"?s:typeof e=="string"?e.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(e=>this.enableUpdating=e),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(e=>e(this))}addController(e){(this._$EO??=new Set).add(e),this.renderRoot!==void 0&&this.isConnected&&e.hostConnected?.()}removeController(e){this._$EO?.delete(e)}_$E_(){let e=new Map,t=this.constructor.elementProperties;for(let s of t.keys())this.hasOwnProperty(s)&&(e.set(s,this[s]),delete this[s]);e.size>0&&(this._$Ep=e)}createRenderRoot(){let e=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return $e(e,this.constructor.elementStyles),e}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(e=>e.hostConnected?.())}enableUpdating(e){}disconnectedCallback(){this._$EO?.forEach(e=>e.hostDisconnected?.())}attributeChangedCallback(e,t,s){this._$AK(e,s)}_$ET(e,t){let s=this.constructor.elementProperties.get(e),r=this.constructor._$Eu(e,s);if(r!==void 0&&s.reflect===!0){let i=(s.converter?.toAttribute!==void 0?s.converter:ie).toAttribute(t,s.type);this._$Em=e,i==null?this.removeAttribute(r):this.setAttribute(r,i),this._$Em=null}}_$AK(e,t){let s=this.constructor,r=s._$Eh.get(e);if(r!==void 0&&this._$Em!==r){let i=s.getPropertyOptions(r),n=typeof i.converter=="function"?{fromAttribute:i.converter}:i.converter?.fromAttribute!==void 0?i.converter:ie;this._$Em=r;let d=n.fromAttribute(t,i.type);this[r]=d??this._$Ej?.get(r)??d,this._$Em=null}}requestUpdate(e,t,s,r=!1,i){if(e!==void 0){let n=this.constructor;if(r===!1&&(i=this[e]),s??=n.getPropertyOptions(e),!((s.hasChanged??ve)(i,t)||s.useDefault&&s.reflect&&i===this._$Ej?.get(e)&&!this.hasAttribute(n._$Eu(e,s))))return;this.C(e,t,s)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(e,t,{useDefault:s,reflect:r,wrapped:i},n){s&&!(this._$Ej??=new Map).has(e)&&(this._$Ej.set(e,n??t??this[e]),i!==!0||n!==void 0)||(this._$AL.has(e)||(this.hasUpdated||s||(t=void 0),this._$AL.set(e,t)),r===!0&&this._$Em!==e&&(this._$Eq??=new Set).add(e))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}let e=this.scheduleUpdate();return e!=null&&await e,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(let[r,i]of this._$Ep)this[r]=i;this._$Ep=void 0}let s=this.constructor.elementProperties;if(s.size>0)for(let[r,i]of s){let{wrapped:n}=i,d=this[r];n!==!0||this._$AL.has(r)||d===void 0||this.C(r,void 0,i,d)}}let e=!1,t=this._$AL;try{e=this.shouldUpdate(t),e?(this.willUpdate(t),this._$EO?.forEach(s=>s.hostUpdate?.()),this.update(t)):this._$EM()}catch(s){throw e=!1,this._$EM(),s}e&&this._$AE(t)}willUpdate(e){}_$AE(e){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(e)),this.updated(e)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(e){return!0}update(e){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM()}updated(e){}firstUpdated(e){}};v.elementStyles=[],v.shadowRootOptions={mode:"open"},v[U("elementProperties")]=new Map,v[U("finalized")]=new Map,Je?.({ReactiveElement:v}),(j.reactiveElementVersions??=[]).push("2.1.2");var ae=globalThis,xe=o=>o,z=ae.trustedTypes,_e=z?z.createPolicy("lit-html",{createHTML:o=>o}):void 0,le="$lit$",x=`lit$${Math.random().toFixed(9).slice(2)}$`,de="?"+x,Qe=`<${de}>`,S=document,O=()=>S.createComment(""),L=o=>o===null||typeof o!="object"&&typeof o!="function",he=Array.isArray,Ce=o=>he(o)||typeof o?.[Symbol.iterator]=="function",ne=`[ 	
-\f\r]`,H=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,Ae=/-->/g,ke=/>/g,k=RegExp(`>|${ne}(?:([^\\s"'>=/]+)(${ne}*=${ne}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`,"g"),we=/'/g,Se=/"/g,Te=/^(?:script|style|textarea|title)$/i,pe=o=>(e,...t)=>({_$litType$:o,strings:e,values:t}),y=pe(1),ct=pe(2),ut=pe(3),$=Symbol.for("lit-noChange"),m=Symbol.for("lit-nothing"),Ee=new WeakMap,w=S.createTreeWalker(S,129);function Pe(o,e){if(!he(o)||!o.hasOwnProperty("raw"))throw Error("invalid template strings array");return _e!==void 0?_e.createHTML(e):e}var Me=(o,e)=>{let t=o.length-1,s=[],r,i=e===2?"<svg>":e===3?"<math>":"",n=H;for(let d=0;d<t;d++){let a=o[d],p,f,l=-1,c=0;for(;c<a.length&&(n.lastIndex=c,f=n.exec(a),f!==null);)c=n.lastIndex,n===H?f[1]==="!--"?n=Ae:f[1]!==void 0?n=ke:f[2]!==void 0?(Te.test(f[2])&&(r=RegExp("</"+f[2],"g")),n=k):f[3]!==void 0&&(n=k):n===k?f[0]===">"?(n=r??H,l=-1):f[1]===void 0?l=-2:(l=n.lastIndex-f[2].length,p=f[1],n=f[3]===void 0?k:f[3]==='"'?Se:we):n===Se||n===we?n=k:n===Ae||n===ke?n=H:(n=k,r=void 0);let h=n===k&&o[d+1].startsWith("/>")?" ":"";i+=n===H?a+Qe:l>=0?(s.push(p),a.slice(0,l)+le+a.slice(l)+x+h):a+x+(l===-2?d:h)}return[Pe(o,i+(o[t]||"<?>")+(e===2?"</svg>":e===3?"</math>":"")),s]},N=class o{constructor({strings:e,_$litType$:t},s){let r;this.parts=[];let i=0,n=0,d=e.length-1,a=this.parts,[p,f]=Me(e,t);if(this.el=o.createElement(p,s),w.currentNode=this.el.content,t===2||t===3){let l=this.el.content.firstChild;l.replaceWith(...l.childNodes)}for(;(r=w.nextNode())!==null&&a.length<d;){if(r.nodeType===1){if(r.hasAttributes())for(let l of r.getAttributeNames())if(l.endsWith(le)){let c=f[n++],h=r.getAttribute(l).split(x),g=/([.?@])?(.*)/.exec(c);a.push({type:1,index:i,name:g[2],strings:h,ctor:g[1]==="."?q:g[1]==="?"?W:g[1]==="@"?Y:C}),r.removeAttribute(l)}else l.startsWith(x)&&(a.push({type:6,index:i}),r.removeAttribute(l));if(Te.test(r.tagName)){let l=r.textContent.split(x),c=l.length-1;if(c>0){r.textContent=z?z.emptyScript:"";for(let h=0;h<c;h++)r.append(l[h],O()),w.nextNode(),a.push({type:2,index:++i});r.append(l[c],O())}}}else if(r.nodeType===8)if(r.data===de)a.push({type:2,index:i});else{let l=-1;for(;(l=r.data.indexOf(x,l+1))!==-1;)a.push({type:7,index:i}),l+=x.length-1}i++}}static createElement(e,t){let s=S.createElement("template");return s.innerHTML=e,s}};function E(o,e,t=o,s){if(e===$)return e;let r=s!==void 0?t._$Co?.[s]:t._$Cl,i=L(e)?void 0:e._$litDirective$;return r?.constructor!==i&&(r?._$AO?.(!1),i===void 0?r=void 0:(r=new i(o),r._$AT(o,t,s)),s!==void 0?(t._$Co??=[])[s]=r:t._$Cl=r),r!==void 0&&(e=E(o,r._$AS(o,e.values),r,s)),e}var V=class{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){let{el:{content:t},parts:s}=this._$AD,r=(e?.creationScope??S).importNode(t,!0);w.currentNode=r;let i=w.nextNode(),n=0,d=0,a=s[0];for(;a!==void 0;){if(n===a.index){let p;a.type===2?p=new T(i,i.nextSibling,this,e):a.type===1?p=new a.ctor(i,a.name,a.strings,this,e):a.type===6&&(p=new F(i,this,e)),this._$AV.push(p),a=s[++d]}n!==a?.index&&(i=w.nextNode(),n++)}return w.currentNode=S,r}p(e){let t=0;for(let s of this._$AV)s!==void 0&&(s.strings!==void 0?(s._$AI(e,s,t),t+=s.strings.length-2):s._$AI(e[t])),t++}},T=class o{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,s,r){this.type=2,this._$AH=m,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=s,this.options=r,this._$Cv=r?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode,t=this._$AM;return t!==void 0&&e?.nodeType===11&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=E(this,e,t),L(e)?e===m||e==null||e===""?(this._$AH!==m&&this._$AR(),this._$AH=m):e!==this._$AH&&e!==$&&this._(e):e._$litType$!==void 0?this.$(e):e.nodeType!==void 0?this.T(e):Ce(e)?this.k(e):this._(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==m&&L(this._$AH)?this._$AA.nextSibling.data=e:this.T(S.createTextNode(e)),this._$AH=e}$(e){let{values:t,_$litType$:s}=e,r=typeof s=="number"?this._$AC(e):(s.el===void 0&&(s.el=N.createElement(Pe(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===r)this._$AH.p(t);else{let i=new V(r,this),n=i.u(this.options);i.p(t),this.T(n),this._$AH=i}}_$AC(e){let t=Ee.get(e.strings);return t===void 0&&Ee.set(e.strings,t=new N(e)),t}k(e){he(this._$AH)||(this._$AH=[],this._$AR());let t=this._$AH,s,r=0;for(let i of e)r===t.length?t.push(s=new o(this.O(O()),this.O(O()),this,this.options)):s=t[r],s._$AI(i),r++;r<t.length&&(this._$AR(s&&s._$AB.nextSibling,r),t.length=r)}_$AR(e=this._$AA.nextSibling,t){for(this._$AP?.(!1,!0,t);e!==this._$AB;){let s=xe(e).nextSibling;xe(e).remove(),e=s}}setConnected(e){this._$AM===void 0&&(this._$Cv=e,this._$AP?.(e))}},C=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,s,r,i){this.type=1,this._$AH=m,this._$AN=void 0,this.element=e,this.name=t,this._$AM=r,this.options=i,s.length>2||s[0]!==""||s[1]!==""?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=m}_$AI(e,t=this,s,r){let i=this.strings,n=!1;if(i===void 0)e=E(this,e,t,0),n=!L(e)||e!==this._$AH&&e!==$,n&&(this._$AH=e);else{let d=e,a,p;for(e=i[0],a=0;a<i.length-1;a++)p=E(this,d[s+a],t,a),p===$&&(p=this._$AH[a]),n||=!L(p)||p!==this._$AH[a],p===m?e=m:e!==m&&(e+=(p??"")+i[a+1]),this._$AH[a]=p}n&&!r&&this.j(e)}j(e){e===m?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??"")}},q=class extends C{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===m?void 0:e}},W=class extends C{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==m)}},Y=class extends C{constructor(e,t,s,r,i){super(e,t,s,r,i),this.type=5}_$AI(e,t=this){if((e=E(this,e,t,0)??m)===$)return;let s=this._$AH,r=e===m&&s!==m||e.capture!==s.capture||e.once!==s.once||e.passive!==s.passive,i=e!==m&&(s===m||r);r&&this.element.removeEventListener(this.name,this,s),i&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}},F=class{constructor(e,t,s){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=s}get _$AU(){return this._$AM._$AU}_$AI(e){E(this,e)}},Re={M:le,P:x,A:de,C:1,L:Me,R:V,D:Ce,V:E,I:T,H:C,N:W,U:Y,B:q,F},Xe=ae.litHtmlPolyfillSupport;Xe?.(N,T),(ae.litHtmlVersions??=[]).push("3.3.3");var Ue=(o,e,t)=>{let s=t?.renderBefore??e,r=s._$litPart$;if(r===void 0){let i=t?.renderBefore??null;s._$litPart$=r=new T(e.insertBefore(O(),i),i,void 0,t??{})}return r._$AI(o),r};var ce=globalThis,_=class extends v{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){let e=super.createRenderRoot();return this.renderOptions.renderBefore??=e.firstChild,e}update(e){let t=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(e),this._$Do=Ue(t,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return $}};_._$litElement$=!0,_.finalized=!0,ce.litElementHydrateSupport?.({LitElement:_});var Ze=ce.litElementPolyfillSupport;Ze?.({LitElement:_});(ce.litElementVersions??=[]).push("4.2.2");var G={ATTRIBUTE:1,CHILD:2,PROPERTY:3,BOOLEAN_ATTRIBUTE:4,EVENT:5,ELEMENT:6},J=o=>(...e)=>({_$litDirective$:o,values:e}),P=class{constructor(e){}get _$AU(){return this._$AM._$AU}_$AT(e,t,s){this._$Ct=e,this._$AM=t,this._$Ci=s}_$AS(e,t){return this.update(e,t)}update(e,t){return this.render(...t)}};var He=J(class extends P{constructor(o){if(super(o),o.type!==G.ATTRIBUTE||o.name!=="class"||o.strings?.length>2)throw Error("`classMap()` can only be used in the `class` attribute and must be the only part in the attribute.")}render(o){return" "+Object.keys(o).filter(e=>o[e]).join(" ")+" "}update(o,[e]){if(this.st===void 0){this.st=new Set,o.strings!==void 0&&(this.nt=new Set(o.strings.join(" ").split(/\s/).filter(s=>s!=="")));for(let s in e)e[s]&&!this.nt?.has(s)&&this.st.add(s);return this.render(e)}let t=o.element.classList;for(let s of this.st)s in e||(t.remove(s),this.st.delete(s));for(let s in e){let r=!!e[s];r===this.st.has(s)||this.nt?.has(s)||(r?(t.add(s),this.st.add(s)):(t.remove(s),this.st.delete(s)))}return $}});var{I:et}=Re,Oe=o=>o;var Le=()=>document.createComment(""),M=(o,e,t)=>{let s=o._$AA.parentNode,r=e===void 0?o._$AB:e._$AA;if(t===void 0){let i=s.insertBefore(Le(),r),n=s.insertBefore(Le(),r);t=new et(i,n,o,o.options)}else{let i=t._$AB.nextSibling,n=t._$AM,d=n!==o;if(d){let a;t._$AQ?.(o),t._$AM=o,t._$AP!==void 0&&(a=o._$AU)!==n._$AU&&t._$AP(a)}if(i!==r||d){let a=t._$AA;for(;a!==i;){let p=Oe(a).nextSibling;Oe(s).insertBefore(a,r),a=p}}}return t},A=(o,e,t=o)=>(o._$AI(e,t),o),tt={},Ne=(o,e=tt)=>o._$AH=e,Ie=o=>o._$AH,Q=o=>{o._$AR(),o._$AA.remove()};var Be=(o,e,t)=>{let s=new Map;for(let r=e;r<=t;r++)s.set(o[r],r);return s},De=J(class extends P{constructor(o){if(super(o),o.type!==G.CHILD)throw Error("repeat() can only be used in text expressions")}dt(o,e,t){let s;t===void 0?t=e:e!==void 0&&(s=e);let r=[],i=[],n=0;for(let d of o)r[n]=s?s(d,n):n,i[n]=t(d,n),n++;return{values:i,keys:r}}render(o,e,t){return this.dt(o,e,t).values}update(o,[e,t,s]){let r=Ie(o),{values:i,keys:n}=this.dt(e,t,s);if(!Array.isArray(r))return this.ut=n,i;let d=this.ut??=[],a=[],p,f,l=0,c=r.length-1,h=0,g=i.length-1;for(;l<=c&&h<=g;)if(r[l]===null)l++;else if(r[c]===null)c--;else if(d[l]===n[h])a[h]=A(r[l],i[h]),l++,h++;else if(d[c]===n[g])a[g]=A(r[c],i[g]),c--,g--;else if(d[l]===n[g])a[g]=A(r[l],i[g]),M(o,a[g+1],r[l]),l++,g--;else if(d[c]===n[h])a[h]=A(r[c],i[h]),M(o,r[l],r[c]),c--,h++;else if(p===void 0&&(p=Be(n,h,g),f=Be(d,l,c)),p.has(d[l]))if(p.has(d[c])){let b=f.get(n[h]),te=b!==void 0?r[b]:null;if(te===null){let me=M(o,r[l]);A(me,i[h]),a[h]=me}else a[h]=A(te,i[h]),M(o,r[l],te),r[b]=null;h++}else Q(r[c]),c--;else Q(r[l]),l++;for(;h<=g;){let b=M(o,a[g+1]);A(b,i[h]),a[h++]=b}for(;l<=c;){let b=r[l++];b!==null&&Q(b)}return this.ut=n,Ne(o,a),$}});var u={askLabel:"Ask Kora",askHint:"about KEBS.AI",bookDemo:"Book a demo",opening:"Opening…",unavailable:"Kora is unavailable right now. You can still book a demo and our team will help.",retry:"Try again",dialogLabel:"Kora, the KEBS.AI assistant",title:"Kora",badge:"AI assistant",close:"Close chat",greeting:"Hi, I'm Kora, an AI assistant for KEBS.AI. Ask me about the platform, or I can help you book a demo.",demoMode:"Demo mode: the Kora backend is not connected yet, so replies are placeholders.",composerLabel:"Message Kora",composerPlaceholder:"Ask about KEBS.AI…",send:"Send",stop:"Stop",notice:"Kora is an AI assistant and can make mistakes. Check important details with our team.",visitorSaid:"You said:",koraSaid:"Kora said:",replying:"Kora is replying",stopped:"Stopped.",replyFailed:"I can't answer right now. Please book a demo and our team will help.",chipsLabel:"Suggested questions",chips:["What does KEBS.AI do?","Tell me about timesheets","How do I book a demo?"]};var I={spark:{d:"M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z",fill:!0},close:{d:"M6 6l12 12M18 6L6 18",fill:!1},send:{d:"M12 19V5M5 12l7-7 7 7",fill:!1},stop:{d:"M7 7h10v10H7z",fill:!0}};var st=/\b(demo|book|trial)\b/i,ot="You can book a demo any time with the Book a demo button at the top of this panel. (This is a placeholder reply: the Kora backend is not connected yet.)",rt="Thanks for your question. This is a placeholder reply: the Kora backend is not connected yet, so I can't answer questions about KEBS.AI. You can book a demo with the button above and our team will help.",it=(o,e)=>new Promise(t=>{if(o<=0||e.aborted)return t();let s=setTimeout(t,o);e.addEventListener("abort",()=>{clearTimeout(s),t()},{once:!0})});function ue(o={}){let e=o.delayMs??30;return{async*reply(t,s){let i=(st.test(t.text)?ot:rt).split(" ");for(let[n,d]of i.entries()){if(await it(e,s),s.aborted)return;yield n===0?d:` ${d}`}}}}var Ke=`
+function he(i,t){if(typeof i!="string"||i.trim()==="")return null;try{let e=new URL(i.trim(),t);return e.protocol==="https:"||e.protocol==="http:"?e.href:null}catch{return null}}async function*We(i,t){let e=i.getReader(),o=new TextDecoder("utf-8"),r="",s=()=>{e.cancel().catch(()=>{})};t?.addEventListener("abort",s,{once:!0});try{for(;;){let{done:a,value:c}=await e.read();if(a)break;r+=o.decode(c,{stream:!0}).replace(/\r\n?/g,`
+`);let u=r.indexOf(`
+
+`);for(;u!==-1;){let h=r.slice(0,u);r=r.slice(u+2);let p=ze(h);p&&(yield p),u=r.indexOf(`
+
+`)}}r+=o.decode();let n=ze(r);n&&(yield n)}finally{t?.removeEventListener("abort",s),e.releaseLock()}}function ze(i){let t=i.split(`
+`).filter(e=>e.startsWith("data:")).map(e=>e.slice(5).replace(/^ /,"")).join(`
+`);if(t==="")return null;try{let e=JSON.parse(t);return typeof e=="object"&&e!==null&&!Array.isArray(e)?e:null}catch{return null}}var U=class extends Error{constructor(e,o){super(`${e} ${o}`);this.status=e;this.code=o}},Ft=.8,Vt=()=>{let i=new Uint8Array(12);return crypto.getRandomValues(i),`t${btoa(String.fromCharCode(...i)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}`},Re=i=>({...i.page?{path:i.page}:{},...i.title?{title:i.title}:{},...i.section?{section:i.section}:{}});function Ge(i){let{store:t,botChallenge:e}=i,o=i.apiUrl.replace(/\/+$/,""),r=i.now??Date.now,s=i.fetchFn??((...d)=>fetch(...d)),n=null,a=0,c=t.read()?.visitorId??null,u=t.read()?.chatId??null,h,p=null,w={},g=async d=>{try{return await d.json()}catch{return{}}},b=async d=>{let k=await g(d);throw new U(d.status,k.error?.code??"ERROR")};function m(){clearTimeout(h);let d=Math.max(1e3,(a-r())*Ft);h=setTimeout(()=>{A().catch(()=>{})},d)}let T=d=>{n=String(d.token),a=Number(d.expiresAt),m()};async function H(d){w=d;let k=J=>s(`${o}/sessions`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...c?{visitorId:c}:{},...u?{chatId:u}:{},...J?{botToken:J}:{},context:Re(d)})}),v=c?void 0:await e?.(),_=await k(v);if(_.status===401&&e&&!v&&(v=await e(),v&&(_=await k(v))),!_.ok)return b(_);let P=(await g(_)).data??{};return T(P),c=String(P.visitorId),u=String(P.chatId),t.write({visitorId:c,chatId:u}),{visitorId:c,chatId:u,resumed:P.resumed===!0,messages:P.messages??[],pendingActions:P.pendingActions??[],demo:P.demo??null,memoryOffer:P.memory?.offer===!0?P.memory.summary??null:null}}function f(d=w){return p??=H(d).finally(()=>{p=null}),p}async function A(){if(c===null){await f();return}let d=await s(`${o}/token`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({visitorId:c})});if(d.status===401){await f();return}if(!d.ok)return b(d);T((await g(d)).data??{})}async function S(){return n===null||u===null?await f():r()>a-3e4&&await A(),n}async function y(d,k={}){let v=async()=>s(`${o}${d}`,{...k,headers:{...k.headers,authorization:`Bearer ${await S()}`}}),_=await v();return _.status===401&&(n=null,await A(),_=await v()),_}let E=async(d="")=>{if(await S(),u===null)throw new U(0,"NO_CHAT");return`/chats/${u}${d}`};async function*C(d,k){let v=await E("/turns"),_=JSON.stringify({text:d.text,clientTurnId:Vt(),context:Re(d.context)}),P=await y(v,{method:"POST",headers:{"content-type":"application/json"},body:_,signal:k});if(P.ok||await b(P),P.body===null)throw new U(P.status,"NO_BODY");let J=!1;for await(let I of We(P.body,k)){let B=I.type;B==="delta"&&typeof I.text=="string"?yield{type:"delta",text:I.text}:B==="status"?yield{type:"status",phase:String(I.phase)}:B==="sources"?yield{type:"sources",sources:I.sources??[]}:B==="actions"?yield{type:"actions",actions:I.actions??[]}:B==="chips"?yield{type:"chips",chips:I.chips??[]}:B==="done"?(J=!0,yield{type:"done",outcome:String(I.outcome),messageId:typeof I.messageId=="string"?I.messageId:void 0}):B==="error"&&(J=!0,yield{type:"error",code:String(I.code),message:String(I.message??"")})}!J&&!k.aborted&&(yield{type:"error",code:"STREAM_ENDED",message:""})}async function M(d){let k=await y(await E(d?`?after=${encodeURIComponent(d)}`:""));if(!k.ok)return b(k);let v=(await g(k)).data??{};return{messages:v.messages??[],pendingActions:v.pendingActions??[],voiceActive:v.voiceActive===!0}}async function G(d,k,v=!1){let _=await y(await E(`/actions/${encodeURIComponent(d)}`),{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({state:k}),keepalive:v});!_.ok&&_.status!==404&&await b(_)}async function L(d,k,v){let _=await y(await E(`/messages/${encodeURIComponent(d)}/feedback`),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(v?{rating:k,reason:v}:{rating:k})});_.ok||await b(_)}async function R(){let d=await y(await E(),{method:"DELETE"});!d.ok&&d.status!==404&&await b(d),t.clear(),c=null,u=null,n=null,clearTimeout(h)}async function de(d){let k=d==="read"?{}:d==="clear"?{method:"DELETE"}:{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({answer:d})},v=await y(d==="read"||d==="clear"?"/memory":"/memory/consent",k);return v.ok?(await g(v)).data??{}:b(v)}function Rt(){t.clear(),c=null,u=null,n=null,clearTimeout(h)}let pe=async()=>{if(await S(),u===null)throw new U(0,"NO_CHAT");return u};async function It(d,k={}){let v=await y("/leads",{method:"POST",headers:{"content-type":"application/json"},keepalive:k.keepalive===!0,body:JSON.stringify({chatId:await pe(),fields:d,...k.confirmed?{confirmed:!0}:{}})});v.ok||await b(v)}async function Mt(){let d=await y("/leads/confirm",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chatId:await pe()})});return d.ok?((await g(d)).data??{}).confirmed===!0:b(d)}async function Ot(d,k){let v=await pe(),_=await y("/voice/sessions",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chatId:v,sdp:d,context:Re(k)})});if(!_.ok)return b(_);let P=(await g(_)).data??{};return{voiceSessionId:String(P.voiceSessionId),sdp:String(P.sdp)}}async function Lt(d,k=!1){let v=await y(`/voice/sessions/${encodeURIComponent(d)}`,{method:"DELETE",keepalive:k});!v.ok&&v.status!==404&&await b(v)}let ue=(d="")=>`/demo/sessions${d}`;async function Ut(d,k){let v=await y(ue(),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chatId:await pe(),actionId:d,reduced:k.reduced,dpr:k.dpr})});return v.ok?(await g(v)).data??{}:b(v)}async function Dt(d){let k=await y(ue(`/${encodeURIComponent(d)}/ticket`),{method:"POST"});return k.ok?String(((await g(k)).data??{}).ticket):b(k)}async function Ht(d,k){let v=await y(ue(`/${encodeURIComponent(d)}/control`),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({command:k})});!v.ok&&v.status!==404&&await b(v)}async function Nt(d,k=!1){let v=await y(ue(`/${encodeURIComponent(d)}`),{method:"DELETE",keepalive:k});!v.ok&&v.status!==404&&await b(v)}return{start:f,refresh:A,turn:C,chat:M,patchAction:G,rate:L,forget:R,memory:de,notYou:Rt,postLead:It,confirmLead:Mt,voiceStart:Ot,voiceEnd:Lt,destroy:()=>clearTimeout(h),authed:y,demoStart:Ut,demoTicket:Dt,demoControl:Ht,demoStop:Nt,streamUrl:()=>`${o.replace(/^http/,"ws")}/demo/stream`,get chatId(){return u},get apiUrl(){return o}}}function Je(i){return{async*reply(t,e){for await(let o of i.turn(t,e))yield o.type==="delta"?o.text:o}}}var Kt="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";var D=class extends Error{constructor(e){super(`bot check: ${e}`);this.reason=e}};function Bt(){let i=window;return i.turnstile?Promise.resolve(i.turnstile):new Promise((t,e)=>{let o=document.createElement("script"),r=n=>{o.remove(),e(new D(n))},s=setTimeout(()=>r("script_timeout"),15e3);o.src=Kt,o.async=!0,o.onload=()=>{clearTimeout(s),i.turnstile?t(i.turnstile):r("script_missing")},o.onerror=()=>{clearTimeout(s),r("script_blocked")},document.head.append(o)})}function Ze(i){let{box:t}=i,e=i.apiUrl.replace(/\/+$/,""),o=i.fetchFn??((...a)=>fetch(...a)),r=i.loadScript??Bt,s;async function n(){if(s!==void 0)return s;let a=await o(`${e}/config`);if(a.status===404)return null;if(!a.ok)throw new D("config");let c=(await a.json()).data?.botCheck;return s=c?.provider==="turnstile"&&c.siteKey?c.siteKey:null,s}return async()=>{let a=await n();if(a===null)return;let c=await r(),u=await t.open(),h;try{return await new Promise((p,w)=>{let g=setTimeout(()=>w(new D("timeout")),6e4),b=m=>{clearTimeout(g),w(m)};h=c.render(u,{sitekey:a,appearance:"interaction-only",size:"flexible",theme:"auto",callback:m=>{clearTimeout(g),p(m)},"before-interactive-callback":()=>t.interactive(),"error-callback":()=>b(new D("error")),"timeout-callback":()=>b(new D("interactive_timeout")),"expired-callback":()=>b(new D("expired"))})})}finally{if(h!==void 0)try{c.remove(h)}catch{}t.close()}}}var Qe={askLabel:"Ask Kora",askHint:"about KEBS.AI",bookDemo:"Book a demo",opening:"Opening…",unavailable:"Kora is unavailable right now. You can still book a demo and our team will help.",retry:"Try again",minimize:"Minimize Kora",restore:"Show Kora"};var l={...Qe,dialogLabel:"Kora, the KEBS.AI assistant",title:"Kora",badge:"AI assistant",close:"Close chat",greeting:"Hi, I'm Kora, an AI assistant for KEBS.AI. Ask me about the platform, or I can help you book a demo.",demoMode:"Demo mode: the Kora backend is not connected yet, so replies are placeholders.",composerLabel:"Message Kora",composerPlaceholder:"Ask about KEBS.AI…",send:"Send",stop:"Stop",noticeShort:"AI can make mistakes",notice:"Kora is an AI assistant and can make mistakes. Check important details with our team. Messages go to an AI service and are kept so we can improve answers; you can delete this chat at any time.",demoNotice:"Kora is an AI assistant and can make mistakes. Check important details with our team.",sourcesLabel:"Sources",talk:"Talk to Kora",voiceTitle:"Talk to Kora",voiceNotice:"Kora is an AI assistant. Your voice is sent to OpenAI so Kora can hear and answer you. A text transcript of the call is kept with this chat so our team can improve answers. The audio is not kept. You can end the call at any time.",voiceStart:"Start talking",voiceCancel:"Cancel",voiceConnecting:"Connecting…",voiceListening:"On a call. Kora can hear you.",mute:"Mute",unmute:"Unmute",endCall:"End call",onCall:"On a call: just speak, or end the call to type",voiceMic:"Kora could not use your microphone. Check your browser's permission, or type your question.",voiceConnect:"Kora could not start the call. You can type your question instead.",voiceLost:"The call ended. You can start it again, or type your question.",contactTeam:"Contact the team",leadNotice:"When you send the form, KEBS.AI also keeps these details with this chat so the team can follow up.",forget:"Delete this chat",forgetConfirm:"Delete this chat and its record?",forgetYes:"Delete",forgetNo:"Keep",forgotten:"This chat was deleted.",status:{searching:"Looking through the KEBS.AI site…",reading:"Reading the pages…",checking:"Checking the answer…"},busyTurn:"Kora is still answering your last message. Please wait a moment.",timeout:"That took too long. Please try again.",sessionFailed:"Kora could not connect. Please try again, or book a demo and our team will help.",challengeChecking:"Checking your browser…",challengeInteractive:"Please confirm you are a person to start chatting.",challengeFailed:"Kora could not check your browser. Please try again, or book a demo and our team will help.",visitorSaid:"You said:",koraSaid:"Kora said:",replying:"Kora is replying",stopped:"Stopped.",replyFailed:"I can't answer right now. Please book a demo and our team will help.",rateLabel:"Rate this answer",rateUp:"Helpful",rateDown:"Not helpful",reasonLabel:"What was wrong?",reasons:[["wrong","Wrong"],["unclear","Unclear"],["slow","Too slow"],["other","Other"]],thanks:"Thanks for the feedback.",demoFailed:"Kora could not start the tour right now. You can keep asking me questions.",chipsLabel:"Suggested questions",chips:["What does KEBS.AI do?","Tell me about timesheets","How do I book a demo?"],memoryLabel:"What Kora remembers",memoryWelcome:"Welcome back. Last time you looked at {topics}. Pick up there?",memoryYes:"Yes, pick up",memoryFresh:"Start fresh",memoryForgetMe:"Forget me",notYou:"Not you?",memoryOn:"Got it. Kora will pick up from there.",memoryOff:"Okay. Kora will not remember you.",memoryNone:"Kora keeps nothing about you yet.",memoryIsOff:"Memory is off. Kora keeps nothing.",memoryLooked:"You looked at",memoryStat:"Step: {stage}. Visits: {visits}.",memoryStage:{explored:"browsing",prefilled:"filled in the demo form",booked:"booked a demo"},memoryForgetThis:"Forget this",memoryTurnOff:"Turn memory off",memoryTurnOn:"Turn memory on"};var Xe="form.p-form",jt=4e3,et=i=>i.replace(/\s+/g," ").trim().toLowerCase(),ee=(i,t)=>i.replace(/\/+$/,"")===t.replace(/\/+$/,""),te=i=>typeof i=="string"&&/^\/(?!\/)[^\\\s]*$/.test(i)?i:null;function tt(i){let{backend:t,announce:e,note:o}=i,r=i.doc??document,s=i.loc??location,n=i.navigate??(f=>s.assign(f)),a=i.successPath??"/demo-thank-you/",c=()=>globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches===!0,u=new Set,h=(f,A,S=!1)=>{u.has(f.id)||(u.add(f.id),t.patchAction(f.id,A,S).catch(()=>{}))};function p(f){let A=te(f.args.path);if(A===null)return"failed";if(!ee(s.pathname,A))return"wait";let S=et(String(f.args.section??"")),y=[...r.querySelectorAll("h1, h2, h3, h4")].find(C=>et(C.textContent??"")===S);if(!y)return"failed";y.scrollIntoView({block:"center",behavior:c()?"auto":"smooth"});let E={outline:y.style.outline,offset:y.style.outlineOffset};return y.style.outline="3px solid #0d7a6e",y.style.outlineOffset="4px",setTimeout(()=>{y.style.outline=E.outline,y.style.outlineOffset=E.offset},jt),e(`Marked the section "${(y.textContent??"").trim()}" on this page.`),"done"}function w(f){let A=te(f.args.path);if(A===null)return"failed";if(!ee(s.pathname,A))return"wait";let S=r.querySelector(Xe);if(!S)return"failed";let y=R=>{R.dispatchEvent(new Event("input",{bubbles:!0})),R.dispatchEvent(new Event("change",{bubbles:!0}))},E=f.args.role,C=S.querySelector('select[name="role"]'),M=C!==null&&(C.value===""||C.selectedIndex<=0);C&&M&&typeof E=="string"&&[...C.options].some(R=>R.value===E)&&(C.value=E,y(C));let G=Array.isArray(f.args.modules)?f.args.modules.map(String):[];for(let R of S.querySelectorAll('input[type="checkbox"][name="modules"]'))G.includes(R.value)&&!R.checked&&(R.checked=!0,y(R));let L=S.querySelector('textarea[name="notes"]');return L&&L.value.trim()===""&&typeof f.args.notes=="string"&&f.args.notes&&(L.value=f.args.notes.slice(0,500),y(L)),S.scrollIntoView({block:"start",behavior:c()?"auto":"smooth"}),e("The demo form is filled in. Please check it, add your details and send it."),o(l.leadNotice),i.afterPrefill?.(),"done"}let g=(f,A,S)=>{if(u.has(f.id))return;if(f.type==="offer_person"){let C=te(f.args.contactPath),M=te(f.args.demoPath);return i.offer?.([...C?[{title:l.contactTeam,path:C}]:[],...M?[{title:l.bookDemo,path:M}]:[]]),h(f,"done")}let y=te(f.args.path);if(y===null)return h(f,"failed");if(f.type==="show_page"){if(ee(s.pathname,y))return h(f,"done");A==="after-done"&&S.to===null&&(S.to=y,h(f,"done",!0));return}let E=f.type==="highlight_section"?p(f):w(f);if(E==="wait"){A==="after-done"&&S.to===null&&(S.to=y);return}return h(f,E)},b={run(f,A){let S={to:null};for(let y of f)g(y,A,S);S.to!==null&&n(new URL(S.to,s.href).href)}};function m(){let f=A=>{let S=A.target;if(!(S instanceof HTMLFormElement)||!S.matches(Xe))return;let y=new FormData(S);if(String(y.get("_honey")??"").trim()!=="")return;let E={name:String(y.get("name")??""),email:String(y.get("email")??""),company:String(y.get("company")??""),role:String(y.get("role")??""),modules:y.getAll("modules").map(String),notes:String(y.get("notes")??"")};if(E.name.trim()===""&&E.email.trim()==="")return;let C=!1,M=L=>{C||(C=!0,t.postLead(E,{confirmed:L,keepalive:!0}).catch(()=>{}))},G=globalThis.navigation;if(G){let L=setTimeout(()=>M(!1),3e3);G.addEventListener("navigate",R=>{let de=R.destination?.url;clearTimeout(L),M(typeof de=="string"&&ee(new URL(de,s.href).pathname,a))},{once:!0}),addEventListener("pagehide",()=>M(!1),{once:!0})}else M(!1)};return r.addEventListener("submit",f,!0),()=>r.removeEventListener("submit",f,!0)}async function T(){ee(s.pathname,a)&&await t.confirmLead().catch(()=>!1)}let H=m();return{...b,onSession:T,destroy:H}}function ot(i,t,e=()=>document.visibilityState==="visible"){let o=new Set;return{...i,run(r,s){let n=[];for(let a of r){if(a.type!=="start_demo"){n.push(a);continue}o.has(a.id)||!e()||(o.add(a.id),t(a))}return n.length?i.run(n,s):void 0}}}var me=globalThis,fe=me.ShadowRoot&&(me.ShadyCSS===void 0||me.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,Ie=Symbol(),rt=new WeakMap,oe=class{constructor(t,e,o){if(this._$cssResult$=!0,o!==Ie)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e}get styleSheet(){let t=this.o,e=this.t;if(fe&&t===void 0){let o=e!==void 0&&e.length===1;o&&(t=rt.get(e)),t===void 0&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),o&&rt.set(e,t))}return t}toString(){return this.cssText}},ge=i=>new oe(typeof i=="string"?i:i+"",void 0,Ie),Me=(i,...t)=>{let e=i.length===1?i[0]:t.reduce((o,r,s)=>o+(n=>{if(n._$cssResult$===!0)return n.cssText;if(typeof n=="number")return n;throw Error("Value passed to 'css' function must be a 'css' function result: "+n+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(r)+i[s+1],i[0]);return new oe(e,i,Ie)},it=(i,t)=>{if(fe)i.adoptedStyleSheets=t.map(e=>e instanceof CSSStyleSheet?e:e.styleSheet);else for(let e of t){let o=document.createElement("style"),r=me.litNonce;r!==void 0&&o.setAttribute("nonce",r),o.textContent=e.cssText,i.appendChild(o)}},Oe=fe?i=>i:i=>i instanceof CSSStyleSheet?(t=>{let e="";for(let o of t.cssRules)e+=o.cssText;return ge(e)})(i):i;var{is:qt,defineProperty:Yt,getOwnPropertyDescriptor:zt,getOwnPropertyNames:Wt,getOwnPropertySymbols:Gt,getPrototypeOf:Jt}=Object,ye=globalThis,st=ye.trustedTypes,Zt=st?st.emptyScript:"",Qt=ye.reactiveElementPolyfillSupport,re=(i,t)=>i,Le={toAttribute(i,t){switch(t){case Boolean:i=i?Zt:null;break;case Object:case Array:i=i==null?i:JSON.stringify(i)}return i},fromAttribute(i,t){let e=i;switch(t){case Boolean:e=i!==null;break;case Number:e=i===null?null:Number(i);break;case Object:case Array:try{e=JSON.parse(i)}catch{e=null}}return e}},at=(i,t)=>!qt(i,t),nt={attribute:!0,type:String,converter:Le,reflect:!1,useDefault:!1,hasChanged:at};Symbol.metadata??=Symbol("metadata"),ye.litPropertyMetadata??=new WeakMap;var N=class extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,e=nt){if(e.state&&(e.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(t)&&((e=Object.create(e)).wrapped=!0),this.elementProperties.set(t,e),!e.noAccessor){let o=Symbol(),r=this.getPropertyDescriptor(t,o,e);r!==void 0&&Yt(this.prototype,t,r)}}static getPropertyDescriptor(t,e,o){let{get:r,set:s}=zt(this.prototype,t)??{get(){return this[e]},set(n){this[e]=n}};return{get:r,set(n){let a=r?.call(this);s?.call(this,n),this.requestUpdate(t,a,o)},configurable:!0,enumerable:!0}}static getPropertyOptions(t){return this.elementProperties.get(t)??nt}static _$Ei(){if(this.hasOwnProperty(re("elementProperties")))return;let t=Jt(this);t.finalize(),t.l!==void 0&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties)}static finalize(){if(this.hasOwnProperty(re("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(re("properties"))){let e=this.properties,o=[...Wt(e),...Gt(e)];for(let r of o)this.createProperty(r,e[r])}let t=this[Symbol.metadata];if(t!==null){let e=litPropertyMetadata.get(t);if(e!==void 0)for(let[o,r]of e)this.elementProperties.set(o,r)}this._$Eh=new Map;for(let[e,o]of this.elementProperties){let r=this._$Eu(e,o);r!==void 0&&this._$Eh.set(r,e)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(t){let e=[];if(Array.isArray(t)){let o=new Set(t.flat(1/0).reverse());for(let r of o)e.unshift(Oe(r))}else t!==void 0&&e.push(Oe(t));return e}static _$Eu(t,e){let o=e.attribute;return o===!1?void 0:typeof o=="string"?o:typeof t=="string"?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this))}addController(t){(this._$EO??=new Set).add(t),this.renderRoot!==void 0&&this.isConnected&&t.hostConnected?.()}removeController(t){this._$EO?.delete(t)}_$E_(){let t=new Map,e=this.constructor.elementProperties;for(let o of e.keys())this.hasOwnProperty(o)&&(t.set(o,this[o]),delete this[o]);t.size>0&&(this._$Ep=t)}createRenderRoot(){let t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return it(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(t=>t.hostConnected?.())}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.())}attributeChangedCallback(t,e,o){this._$AK(t,o)}_$ET(t,e){let o=this.constructor.elementProperties.get(t),r=this.constructor._$Eu(t,o);if(r!==void 0&&o.reflect===!0){let s=(o.converter?.toAttribute!==void 0?o.converter:Le).toAttribute(e,o.type);this._$Em=t,s==null?this.removeAttribute(r):this.setAttribute(r,s),this._$Em=null}}_$AK(t,e){let o=this.constructor,r=o._$Eh.get(t);if(r!==void 0&&this._$Em!==r){let s=o.getPropertyOptions(r),n=typeof s.converter=="function"?{fromAttribute:s.converter}:s.converter?.fromAttribute!==void 0?s.converter:Le;this._$Em=r;let a=n.fromAttribute(e,s.type);this[r]=a??this._$Ej?.get(r)??a,this._$Em=null}}requestUpdate(t,e,o,r=!1,s){if(t!==void 0){let n=this.constructor;if(r===!1&&(s=this[t]),o??=n.getPropertyOptions(t),!((o.hasChanged??at)(s,e)||o.useDefault&&o.reflect&&s===this._$Ej?.get(t)&&!this.hasAttribute(n._$Eu(t,o))))return;this.C(t,e,o)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(t,e,{useDefault:o,reflect:r,wrapped:s},n){o&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,n??e??this[t]),s!==!0||n!==void 0)||(this._$AL.has(t)||(this.hasUpdated||o||(e=void 0),this._$AL.set(t,e)),r===!0&&this._$Em!==t&&(this._$Eq??=new Set).add(t))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(e){Promise.reject(e)}let t=this.scheduleUpdate();return t!=null&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(let[r,s]of this._$Ep)this[r]=s;this._$Ep=void 0}let o=this.constructor.elementProperties;if(o.size>0)for(let[r,s]of o){let{wrapped:n}=s,a=this[r];n!==!0||this._$AL.has(r)||a===void 0||this.C(r,void 0,s,a)}}let t=!1,e=this._$AL;try{t=this.shouldUpdate(e),t?(this.willUpdate(e),this._$EO?.forEach(o=>o.hostUpdate?.()),this.update(e)):this._$EM()}catch(o){throw t=!1,this._$EM(),o}t&&this._$AE(e)}willUpdate(t){}_$AE(t){this._$EO?.forEach(e=>e.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(t)),this.updated(t)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return!0}update(t){this._$Eq&&=this._$Eq.forEach(e=>this._$ET(e,this[e])),this._$EM()}updated(t){}firstUpdated(t){}};N.elementStyles=[],N.shadowRootOptions={mode:"open"},N[re("elementProperties")]=new Map,N[re("finalized")]=new Map,Qt?.({ReactiveElement:N}),(ye.reactiveElementVersions??=[]).push("2.1.2");var De=globalThis,lt=i=>i,ve=De.trustedTypes,ct=ve?ve.createPolicy("lit-html",{createHTML:i=>i}):void 0,He="$lit$",F=`lit$${Math.random().toFixed(9).slice(2)}$`,Ne="?"+F,Xt=`<${Ne}>`,Y=document,se=()=>Y.createComment(""),ne=i=>i===null||typeof i!="object"&&typeof i!="function",Fe=Array.isArray,ft=i=>Fe(i)||typeof i?.[Symbol.iterator]=="function",Ue=`[ 	
+\f\r]`,ie=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,dt=/-->/g,pt=/>/g,j=RegExp(`>|${Ue}(?:([^\\s"'>=/]+)(${Ue}*=${Ue}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`,"g"),ut=/'/g,ht=/"/g,gt=/^(?:script|style|textarea|title)$/i,Ve=i=>(t,...e)=>({_$litType$:i,strings:t,values:e}),$=Ve(1),Ro=Ve(2),Io=Ve(3),O=Symbol.for("lit-noChange"),x=Symbol.for("lit-nothing"),mt=new WeakMap,q=Y.createTreeWalker(Y,129);function yt(i,t){if(!Fe(i)||!i.hasOwnProperty("raw"))throw Error("invalid template strings array");return ct!==void 0?ct.createHTML(t):t}var vt=(i,t)=>{let e=i.length-1,o=[],r,s=t===2?"<svg>":t===3?"<math>":"",n=ie;for(let a=0;a<e;a++){let c=i[a],u,h,p=-1,w=0;for(;w<c.length&&(n.lastIndex=w,h=n.exec(c),h!==null);)w=n.lastIndex,n===ie?h[1]==="!--"?n=dt:h[1]!==void 0?n=pt:h[2]!==void 0?(gt.test(h[2])&&(r=RegExp("</"+h[2],"g")),n=j):h[3]!==void 0&&(n=j):n===j?h[0]===">"?(n=r??ie,p=-1):h[1]===void 0?p=-2:(p=n.lastIndex-h[2].length,u=h[1],n=h[3]===void 0?j:h[3]==='"'?ht:ut):n===ht||n===ut?n=j:n===dt||n===pt?n=ie:(n=j,r=void 0);let g=n===j&&i[a+1].startsWith("/>")?" ":"";s+=n===ie?c+Xt:p>=0?(o.push(u),c.slice(0,p)+He+c.slice(p)+F+g):c+F+(p===-2?a:g)}return[yt(i,s+(i[e]||"<?>")+(t===2?"</svg>":t===3?"</math>":"")),o]},ae=class i{constructor({strings:t,_$litType$:e},o){let r;this.parts=[];let s=0,n=0,a=t.length-1,c=this.parts,[u,h]=vt(t,e);if(this.el=i.createElement(u,o),q.currentNode=this.el.content,e===2||e===3){let p=this.el.content.firstChild;p.replaceWith(...p.childNodes)}for(;(r=q.nextNode())!==null&&c.length<a;){if(r.nodeType===1){if(r.hasAttributes())for(let p of r.getAttributeNames())if(p.endsWith(He)){let w=h[n++],g=r.getAttribute(p).split(F),b=/([.?@])?(.*)/.exec(w);c.push({type:1,index:s,name:b[2],strings:g,ctor:b[1]==="."?ke:b[1]==="?"?xe:b[1]==="@"?we:W}),r.removeAttribute(p)}else p.startsWith(F)&&(c.push({type:6,index:s}),r.removeAttribute(p));if(gt.test(r.tagName)){let p=r.textContent.split(F),w=p.length-1;if(w>0){r.textContent=ve?ve.emptyScript:"";for(let g=0;g<w;g++)r.append(p[g],se()),q.nextNode(),c.push({type:2,index:++s});r.append(p[w],se())}}}else if(r.nodeType===8)if(r.data===Ne)c.push({type:2,index:s});else{let p=-1;for(;(p=r.data.indexOf(F,p+1))!==-1;)c.push({type:7,index:s}),p+=F.length-1}s++}}static createElement(t,e){let o=Y.createElement("template");return o.innerHTML=t,o}};function z(i,t,e=i,o){if(t===O)return t;let r=o!==void 0?e._$Co?.[o]:e._$Cl,s=ne(t)?void 0:t._$litDirective$;return r?.constructor!==s&&(r?._$AO?.(!1),s===void 0?r=void 0:(r=new s(i),r._$AT(i,e,o)),o!==void 0?(e._$Co??=[])[o]=r:e._$Cl=r),r!==void 0&&(t=z(i,r._$AS(i,t.values),r,o)),t}var be=class{constructor(t,e){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=e}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){let{el:{content:e},parts:o}=this._$AD,r=(t?.creationScope??Y).importNode(e,!0);q.currentNode=r;let s=q.nextNode(),n=0,a=0,c=o[0];for(;c!==void 0;){if(n===c.index){let u;c.type===2?u=new Z(s,s.nextSibling,this,t):c.type===1?u=new c.ctor(s,c.name,c.strings,this,t):c.type===6&&(u=new $e(s,this,t)),this._$AV.push(u),c=o[++a]}n!==c?.index&&(s=q.nextNode(),n++)}return q.currentNode=Y,r}p(t){let e=0;for(let o of this._$AV)o!==void 0&&(o.strings!==void 0?(o._$AI(t,o,e),e+=o.strings.length-2):o._$AI(t[e])),e++}},Z=class i{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,e,o,r){this.type=2,this._$AH=x,this._$AN=void 0,this._$AA=t,this._$AB=e,this._$AM=o,this.options=r,this._$Cv=r?.isConnected??!0}get parentNode(){let t=this._$AA.parentNode,e=this._$AM;return e!==void 0&&t?.nodeType===11&&(t=e.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,e=this){t=z(this,t,e),ne(t)?t===x||t==null||t===""?(this._$AH!==x&&this._$AR(),this._$AH=x):t!==this._$AH&&t!==O&&this._(t):t._$litType$!==void 0?this.$(t):t.nodeType!==void 0?this.T(t):ft(t)?this.k(t):this._(t)}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t))}_(t){this._$AH!==x&&ne(this._$AH)?this._$AA.nextSibling.data=t:this.T(Y.createTextNode(t)),this._$AH=t}$(t){let{values:e,_$litType$:o}=t,r=typeof o=="number"?this._$AC(t):(o.el===void 0&&(o.el=ae.createElement(yt(o.h,o.h[0]),this.options)),o);if(this._$AH?._$AD===r)this._$AH.p(e);else{let s=new be(r,this),n=s.u(this.options);s.p(e),this.T(n),this._$AH=s}}_$AC(t){let e=mt.get(t.strings);return e===void 0&&mt.set(t.strings,e=new ae(t)),e}k(t){Fe(this._$AH)||(this._$AH=[],this._$AR());let e=this._$AH,o,r=0;for(let s of t)r===e.length?e.push(o=new i(this.O(se()),this.O(se()),this,this.options)):o=e[r],o._$AI(s),r++;r<e.length&&(this._$AR(o&&o._$AB.nextSibling,r),e.length=r)}_$AR(t=this._$AA.nextSibling,e){for(this._$AP?.(!1,!0,e);t!==this._$AB;){let o=lt(t).nextSibling;lt(t).remove(),t=o}}setConnected(t){this._$AM===void 0&&(this._$Cv=t,this._$AP?.(t))}},W=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,e,o,r,s){this.type=1,this._$AH=x,this._$AN=void 0,this.element=t,this.name=e,this._$AM=r,this.options=s,o.length>2||o[0]!==""||o[1]!==""?(this._$AH=Array(o.length-1).fill(new String),this.strings=o):this._$AH=x}_$AI(t,e=this,o,r){let s=this.strings,n=!1;if(s===void 0)t=z(this,t,e,0),n=!ne(t)||t!==this._$AH&&t!==O,n&&(this._$AH=t);else{let a=t,c,u;for(t=s[0],c=0;c<s.length-1;c++)u=z(this,a[o+c],e,c),u===O&&(u=this._$AH[c]),n||=!ne(u)||u!==this._$AH[c],u===x?t=x:t!==x&&(t+=(u??"")+s[c+1]),this._$AH[c]=u}n&&!r&&this.j(t)}j(t){t===x?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"")}},ke=class extends W{constructor(){super(...arguments),this.type=3}j(t){this.element[this.name]=t===x?void 0:t}},xe=class extends W{constructor(){super(...arguments),this.type=4}j(t){this.element.toggleAttribute(this.name,!!t&&t!==x)}},we=class extends W{constructor(t,e,o,r,s){super(t,e,o,r,s),this.type=5}_$AI(t,e=this){if((t=z(this,t,e,0)??x)===O)return;let o=this._$AH,r=t===x&&o!==x||t.capture!==o.capture||t.once!==o.once||t.passive!==o.passive,s=t!==x&&(o===x||r);r&&this.element.removeEventListener(this.name,this,o),s&&this.element.addEventListener(this.name,this,t),this._$AH=t}handleEvent(t){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t)}},$e=class{constructor(t,e,o){this.element=t,this.type=6,this._$AN=void 0,this._$AM=e,this.options=o}get _$AU(){return this._$AM._$AU}_$AI(t){z(this,t)}},bt={M:He,P:F,A:Ne,C:1,L:vt,R:be,D:ft,V:z,I:Z,H:W,N:xe,U:we,B:ke,F:$e},eo=De.litHtmlPolyfillSupport;eo?.(ae,Z),(De.litHtmlVersions??=[]).push("3.3.3");var kt=(i,t,e)=>{let o=e?.renderBefore??t,r=o._$litPart$;if(r===void 0){let s=e?.renderBefore??null;o._$litPart$=r=new Z(t.insertBefore(se(),s),s,void 0,e??{})}return r._$AI(i),r};var Ke=globalThis,V=class extends N{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){let t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){let e=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=kt(e,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return O}};V._$litElement$=!0,V.finalized=!0,Ke.litElementHydrateSupport?.({LitElement:V});var to=Ke.litElementPolyfillSupport;to?.({LitElement:V});(Ke.litElementVersions??=[]).push("4.2.2");var Se={ATTRIBUTE:1,CHILD:2,PROPERTY:3,BOOLEAN_ATTRIBUTE:4,EVENT:5,ELEMENT:6},Ae=i=>(...t)=>({_$litDirective$:i,values:t}),Q=class{constructor(t){}get _$AU(){return this._$AM._$AU}_$AT(t,e,o){this._$Ct=t,this._$AM=e,this._$Ci=o}_$AS(t,e){return this.update(t,e)}update(t,e){return this.render(...e)}};var Be=Ae(class extends Q{constructor(i){if(super(i),i.type!==Se.ATTRIBUTE||i.name!=="class"||i.strings?.length>2)throw Error("`classMap()` can only be used in the `class` attribute and must be the only part in the attribute.")}render(i){return" "+Object.keys(i).filter(t=>i[t]).join(" ")+" "}update(i,[t]){if(this.st===void 0){this.st=new Set,i.strings!==void 0&&(this.nt=new Set(i.strings.join(" ").split(/\s/).filter(o=>o!=="")));for(let o in t)t[o]&&!this.nt?.has(o)&&this.st.add(o);return this.render(t)}let e=i.element.classList;for(let o of this.st)o in t||(e.remove(o),this.st.delete(o));for(let o in t){let r=!!t[o];r===this.st.has(o)||this.nt?.has(o)||(r?(e.add(o),this.st.add(o)):(e.remove(o),this.st.delete(o)))}return O}});var{I:oo}=bt,xt=i=>i;var wt=()=>document.createComment(""),X=(i,t,e)=>{let o=i._$AA.parentNode,r=t===void 0?i._$AB:t._$AA;if(e===void 0){let s=o.insertBefore(wt(),r),n=o.insertBefore(wt(),r);e=new oo(s,n,i,i.options)}else{let s=e._$AB.nextSibling,n=e._$AM,a=n!==i;if(a){let c;e._$AQ?.(i),e._$AM=i,e._$AP!==void 0&&(c=i._$AU)!==n._$AU&&e._$AP(c)}if(s!==r||a){let c=e._$AA;for(;c!==s;){let u=xt(c).nextSibling;xt(o).insertBefore(c,r),c=u}}}return e},K=(i,t,e=i)=>(i._$AI(t,e),i),ro={},$t=(i,t=ro)=>i._$AH=t,St=i=>i._$AH,_e=i=>{i._$AR(),i._$AA.remove()};var At=(i,t,e)=>{let o=new Map;for(let r=t;r<=e;r++)o.set(i[r],r);return o},_t=Ae(class extends Q{constructor(i){if(super(i),i.type!==Se.CHILD)throw Error("repeat() can only be used in text expressions")}dt(i,t,e){let o;e===void 0?e=t:t!==void 0&&(o=t);let r=[],s=[],n=0;for(let a of i)r[n]=o?o(a,n):n,s[n]=e(a,n),n++;return{values:s,keys:r}}render(i,t,e){return this.dt(i,t,e).values}update(i,[t,e,o]){let r=St(i),{values:s,keys:n}=this.dt(t,e,o);if(!Array.isArray(r))return this.ut=n,s;let a=this.ut??=[],c=[],u,h,p=0,w=r.length-1,g=0,b=s.length-1;for(;p<=w&&g<=b;)if(r[p]===null)p++;else if(r[w]===null)w--;else if(a[p]===n[g])c[g]=K(r[p],s[g]),p++,g++;else if(a[w]===n[b])c[b]=K(r[w],s[b]),w--,b--;else if(a[p]===n[b])c[b]=K(r[p],s[b]),X(i,c[b+1],r[p]),p++,b--;else if(a[w]===n[g])c[g]=K(r[w],s[g]),X(i,r[p],r[w]),w--,g++;else if(u===void 0&&(u=At(n,g,b),h=At(a,p,w)),u.has(a[p]))if(u.has(a[w])){let m=h.get(n[g]),T=m!==void 0?r[m]:null;if(T===null){let H=X(i,r[p]);K(H,s[g]),c[g]=H}else c[g]=K(T,s[g]),X(i,r[p],T),r[m]=null;g++}else _e(r[w]),w--;else _e(r[p]),p++;for(;g<=b;){let m=X(i,c[b+1]);K(m,s[g]),c[g++]=m}for(;p<=w;){let m=r[p++];m!==null&&_e(m)}return this.ut=n,$t(i,c),O}});var le={logo:{d:"M97.2 0L68.6 28.6L68.6 69.6A10 10 0 0 1 56.8 79.5L24.7 73.8L0 98.5L55.9 108.4A35.2 35.2 0 0 0 97.2 73.7ZM110.3 0L138.9 28.6L138.9 69.6A10 10 0 0 0 150.7 79.5L182.8 73.8L207.5 98.5L151.6 108.4A35.2 35.2 0 0 1 110.3 73.7ZM97.2 231.7L68.6 203.1L68.6 162.1A10 10 0 0 0 56.8 152.3L24.7 157.9L0 133.2L55.9 123.4A35.2 35.2 0 0 1 97.2 158ZM110.3 231.7L138.9 203.1L138.9 162.1A10 10 0 0 1 150.7 152.3L182.8 157.9L207.5 133.2L151.6 123.4A35.2 35.2 0 0 0 110.3 158Z",fill:!0,box:"0 0 207.5 231.7"},close:{d:"M6 6l12 12M18 6L6 18",fill:!1},minimize:{d:"M6 12h12",fill:!1},send:{d:"M12 19V5M5 12l7-7 7 7",fill:!1},stop:{d:"M7 7h10v10H7z",fill:!0}};var Te="kora.v1",Ee="kora.ui",je="open";var io=/\b(demo|book|trial)\b/i,so="You can book a demo any time with the Book a demo button at the top of this panel. (This is a placeholder reply: the Kora backend is not connected yet.)",no="Thanks for your question. This is a placeholder reply: the Kora backend is not connected yet, so I can't answer questions about KEBS.AI. You can book a demo with the button above and our team will help.",ao=(i,t)=>new Promise(e=>{if(i<=0||t.aborted)return e();let o=setTimeout(e,i);t.addEventListener("abort",()=>{clearTimeout(o),e()},{once:!0})});function qe(i={}){let t=i.delayMs??30;return{async*reply(e,o){let s=(io.test(e.text)?so:no).split(" ");for(let[n,a]of s.entries()){if(await ao(t,o),o.aborted)return;yield n===0?a:` ${a}`}}}}var Ye=()=>typeof RTCPeerConnection<"u"&&typeof navigator<"u"&&typeof navigator.mediaDevices?.getUserMedia=="function",lo=(i,t)=>new Promise(e=>{if(i.iceGatheringState==="complete")return e();let o=()=>{i.removeEventListener("icegatheringstatechange",r),clearTimeout(s),e()},r=()=>{i.iceGatheringState==="complete"&&o()},s=setTimeout(o,t);i.addEventListener("icegatheringstatechange",r)});function Tt(i){let{backend:t,audio:e,onState:o}=i,r=null,s=null,n=null,a="idle",c,u=(m,T)=>{a=m,o(m,T)},h=()=>{clearTimeout(c),document.removeEventListener("visibilitychange",p),s?.getTracks().forEach(m=>m.stop()),s=null,e.srcObject=null,r&&(r.onconnectionstatechange=null,r.close()),r=null};function p(){clearTimeout(c);let m=document.visibilityState==="hidden";s?.getAudioTracks().forEach(T=>{T.enabled=!m}),m&&(c=setTimeout(()=>{g()},12e4))}async function w(){if(!(a!=="idle"&&a!=="failed")){u("connecting");try{s=await navigator.mediaDevices.getUserMedia({audio:!0})}catch{return h(),u("failed","mic")}try{let m=new RTCPeerConnection;r=m,m.ontrack=f=>{e.srcObject=f.streams[0]??new MediaStream([f.track]),e.play().catch(()=>{})};for(let f of s.getTracks())m.addTrack(f,s);m.createDataChannel("oai-events"),await m.setLocalDescription(await m.createOffer()),await lo(m,2500);let T=m.localDescription?.sdp;if(!T)throw new Error("no offer");let H=await t.voiceStart(T,i.context());n=H.voiceSessionId,await m.setRemoteDescription({type:"answer",sdp:H.sdp}),await new Promise((f,A)=>{let S=setTimeout(()=>A(new Error("timeout")),12e3);m.onconnectionstatechange=()=>{m.connectionState==="connected"&&(clearTimeout(S),f()),m.connectionState==="failed"&&(clearTimeout(S),A(new Error("failed")))},m.connectionState==="connected"&&(clearTimeout(S),f())}),m.onconnectionstatechange=()=>{(m.connectionState==="failed"||m.connectionState==="closed")&&g("lost")},document.addEventListener("visibilitychange",p),u("live")}catch{let m=n;n=null,h(),m&&t.voiceEnd(m).catch(()=>{}),u("failed","connect")}}}async function g(m){if(a==="idle")return;let T=n;n=null,h(),u(m==="lost"?"failed":"idle",m),T&&await t.voiceEnd(T,!0).catch(()=>{})}return{start:w,end:g,setMuted:m=>s?.getAudioTracks().forEach(T=>{T.enabled=!m}),get state(){return a},destroy:()=>{g()}}}var Et=`
   --kora-primary: #0d7a6e;
   --kora-primary-hover: #0a6158;
   --kora-primary-pressed: #0a4c45;
@@ -15,14 +22,14 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
   --kora-danger: #b42318;
   --kora-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --kora-shadow: 0 12px 40px rgba(8, 57, 53, 0.18), 0 2px 8px rgba(8, 57, 53, 0.1);
-`;var je=oe`
+`;var Pt=Me`
   :host {
     all: initial;
-    ${K(Ke)}
+    ${ge(Et)}
     display: none;
     pointer-events: auto;
     font-family: var(--kora-font);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.45;
     color: var(--kora-ink);
   }
@@ -50,16 +57,16 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
     all: initial;
     box-sizing: border-box;
     font-family: var(--kora-font);
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.45;
     color: var(--kora-ink);
   }
   .panel {
     display: flex;
     flex-direction: column;
-    width: min(680px, calc(100vw - 24px));
-    height: min(620px, calc(100dvh - 32px));
-    margin: 0 12px calc(16px + env(safe-area-inset-bottom, 0px));
+    width: min(380px, calc(100vw - 32px));
+    max-height: min(560px, calc(100dvh - 32px));
+    margin: 0 16px calc(16px + env(safe-area-inset-bottom, 0px));
     overflow: hidden;
     background: var(--kora-surface);
     border: 1px solid var(--kora-border);
@@ -67,25 +74,25 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
     box-shadow: var(--kora-shadow);
   }
 
-  header {
+  .head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 12px 12px 12px 16px;
+    gap: 10px;
+    padding: 8px 8px 8px 14px;
     border-bottom: 1px solid var(--kora-border);
   }
   .title {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     min-width: 0;
   }
   .logo {
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     flex: none;
     border-radius: 50%;
     background: var(--kora-primary);
@@ -93,15 +100,15 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
   }
   h2 {
     margin: 0;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
   }
   .badge {
-    padding: 2px 8px;
+    padding: 1px 7px;
     border-radius: 999px;
     background: var(--kora-tint);
     color: var(--kora-primary-pressed);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     white-space: nowrap;
   }
@@ -113,11 +120,12 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
   .demo {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
-    padding: 0 14px;
+    min-height: 34px;
+    padding: 0 12px;
     border-radius: 999px;
     background: var(--kora-primary);
     color: #fff;
+    font-size: 13px;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
@@ -131,8 +139,8 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
   .icon-button {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 34px;
     border: 0;
     border-radius: 50%;
     background: transparent;
@@ -144,7 +152,8 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
     color: var(--kora-ink);
   }
 
-  .banner {
+  .banner,
+  .challenge {
     margin: 0;
     padding: 8px 16px;
     background: var(--kora-surface-alt);
@@ -152,19 +161,26 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
     color: var(--kora-muted);
     font-size: 13px;
   }
+  .challenge p {
+    margin: 0;
+  }
+  .challenge-box.seen {
+    margin-top: 8px;
+  }
 
   .log {
     flex: 1 1 auto;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 16px;
+    gap: 8px;
+    padding: 12px;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
   .message {
-    max-width: 86%;
-    padding: 10px 14px;
+    max-width: 88%;
+    padding: 8px 12px;
     border-radius: 16px;
     overflow-wrap: anywhere;
   }
@@ -237,17 +253,18 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
   .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
   .chip {
-    padding: 8px 14px;
+    padding: 5px 12px;
     border: 1px solid var(--kora-border);
     border-radius: 999px;
     background: var(--kora-surface);
     color: var(--kora-primary-pressed);
+    font-size: 13px;
     font-weight: 500;
     cursor: pointer;
   }
@@ -260,16 +277,16 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
     display: flex;
     align-items: flex-end;
     gap: 8px;
-    padding: 12px 16px 8px;
+    padding: 10px 12px 4px;
     border-top: 1px solid var(--kora-border);
   }
   textarea {
     flex: 1 1 auto;
-    min-height: 44px;
-    max-height: 140px;
-    padding: 10px 14px;
+    min-height: 38px;
+    max-height: 120px;
+    padding: 8px 12px;
     border: 1px solid var(--kora-border);
-    border-radius: 22px;
+    border-radius: 19px;
     background: var(--kora-surface);
     color: var(--kora-ink);
     resize: none;
@@ -277,11 +294,84 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
   textarea::placeholder {
     color: var(--kora-muted);
   }
+  .mic {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: none;
+    border: 1px solid var(--kora-border);
+    border-radius: 50%;
+    background: var(--kora-surface);
+    color: var(--kora-primary-pressed);
+    cursor: pointer;
+  }
+  .mic:hover {
+    background: var(--kora-tint);
+  }
+  .voice-notice,
+  .memory {
+    margin: 0 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--kora-border);
+    border-radius: 12px;
+    background: var(--kora-surface-alt);
+    font-size: 13px;
+  }
+  .voice-notice p,
+  .memory p {
+    margin: 0 0 8px;
+  }
+  .voice-notice .primary,
+  .memory .primary {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--kora-primary);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .voice-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 8px 16px;
+    background: var(--kora-tint);
+    border-top: 1px solid var(--kora-border);
+    color: var(--kora-primary-pressed);
+    font-size: 13px;
+  }
+  .voice-bar.error {
+    color: var(--kora-danger);
+    background: var(--kora-surface-alt);
+  }
+  .voice-bar .end {
+    margin-left: auto;
+    font-weight: 600;
+  }
+  .live-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--kora-primary);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .live-dot {
+      animation: kora-pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes kora-pulse {
+      50% {
+        opacity: 0.35;
+      }
+    }
+  }
   .send {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     flex: none;
     border: 0;
     border-radius: 50%;
@@ -297,11 +387,96 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
     color: var(--kora-muted);
     cursor: not-allowed;
   }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 8px;
+    padding: 0 12px 6px;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+  }
   .notice {
-    margin: 0;
-    padding: 0 16px 12px;
+    flex: 1 1 100%;
+    order: 3;
+    margin: 2px 0 4px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--kora-surface-alt);
     color: var(--kora-muted);
     font-size: 12px;
+  }
+  .notice[hidden] {
+    display: none;
+  }
+  .confirm {
+    margin: 0;
+    color: var(--kora-ink);
+    font-size: 12px;
+  }
+  .link {
+    padding: 2px 2px;
+    border: 0;
+    background: none;
+    color: var(--kora-primary-pressed);
+    font-size: 11.5px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .banner.error {
+    color: var(--kora-danger);
+  }
+  .status {
+    margin-right: 8px;
+    color: var(--kora-muted);
+    font-size: 13px;
+  }
+  .sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sources a {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid var(--kora-border);
+    border-radius: 999px;
+    background: var(--kora-surface);
+    color: var(--kora-primary-pressed);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .sources a:hover {
+    background: var(--kora-tint);
+  }
+  .rate {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 0;
+  }
+  .rate button {
+    padding: 2px 10px;
+    border: 1px solid var(--kora-border);
+    border-radius: 999px;
+    background: var(--kora-surface);
+    color: var(--kora-muted);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .rate button[aria-pressed='true'] {
+    border-color: var(--kora-primary-pressed);
+    color: var(--kora-primary-pressed);
+    font-weight: 600;
   }
 
   .sr-only {
@@ -316,10 +491,20 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
     border: 0;
   }
 
+  /* While a tour is on, the pane takes the top of the panel, so the panel grows to leave the chat room under it. */
+  .panel.touring {
+    max-height: min(700px, calc(100dvh - 32px));
+  }
+  .panel.touring .log {
+    min-height: 96px;
+  }
   @media (max-width: 640px) {
+    .panel.touring {
+      max-height: calc(100dvh - 16px);
+    }
     .panel {
       width: 100vw;
-      height: min(85dvh, calc(100dvh - 16px));
+      max-height: min(85dvh, calc(100dvh - 16px));
       margin: 0;
       padding-bottom: env(safe-area-inset-bottom, 0px);
       border-radius: 16px 16px 0 0;
@@ -329,63 +514,107 @@ function fe(o,e){if(typeof o!="string"||o.trim()==="")return null;try{let t=new 
       max-width: 92%;
     }
   }
-`;var Z="kora-widget",nt=48,X=(o,e=20)=>y`<svg viewBox="0 0 24 24" width=${e} height=${e} aria-hidden="true" focusable="false">
+`;var Pe="kora-widget",co=48,po={d:"M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM19 11a7 7 0 0 1-14 0M12 18v3",fill:!1},ce=(i,t=20)=>$`<svg viewBox=${i.box??"0 0 24 24"} width=${t} height=${t} aria-hidden="true" focusable="false">
     <path
-      d=${o.d}
-      fill=${o.fill?"currentColor":"none"}
-      stroke=${o.fill?"none":"currentColor"}
+      d=${i.d}
+      fill=${i.fill?"currentColor":"none"}
+      stroke=${i.fill?"none":"currentColor"}
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
     ></path>
-  </svg>`,ee=class extends _{constructor(){super();this.responder=ue();this.onClose=()=>{};this.context={};this.nextId=1;this.controller=null;this.stickToBottom=!0;this.open=!1,this.demoUrl="/demo/",this.demoMode=!0,this.messages=[{id:0,role:"kora",text:u.greeting}],this.draft="",this.busy=!1,this.announcement=""}static{this.properties={open:{type:Boolean,reflect:!0},demoUrl:{type:String},demoMode:{type:Boolean},messages:{state:!0},draft:{state:!0},busy:{state:!0},announcement:{state:!0}}}static{this.styles=je}disconnectedCallback(){this.controller?.abort(),super.disconnectedCallback()}async focusComposer(){await this.updateComplete,this.renderRoot.querySelector("textarea")?.focus()}updated(t){t.has("open")&&this.open&&this.focusComposer();let s=this.renderRoot.querySelector(".log");s&&t.has("messages")&&this.stickToBottom&&(s.scrollTop=s.scrollHeight);let r=this.renderRoot.querySelector("textarea");r&&(r.style.height="auto",r.style.height=`${Math.min(r.scrollHeight,140)}px`)}setReply(t,s,r=!1){this.messages=this.messages.map(i=>i.id===t?{...i,text:s,failed:r}:i)}async send(t){let s=t.trim();if(s===""||this.busy)return;let r=this.messages,i={id:this.nextId++,role:"kora",text:""};this.messages=[...r,{id:this.nextId++,role:"visitor",text:s},i],this.draft="",this.busy=!0,this.announcement=u.replying,this.stickToBottom=!0;let n=new AbortController;this.controller=n;let d="";try{for await(let a of this.responder.reply({text:s,history:r,context:this.context},n.signal))d+=a,this.setReply(i.id,d);if(d===""){let a=n.signal.aborted;this.setReply(i.id,a?u.stopped:u.replyFailed,!a),d=a?u.stopped:u.replyFailed}}catch{n.signal.aborted||(this.setReply(i.id,u.replyFailed,!0),d=u.replyFailed)}finally{this.announcement=d,this.busy=!1,this.controller=null}this.focusComposer()}stop(){this.controller?.abort()}requestClose(){this.open=!1,this.onClose()}onPanelKeydown(t){t.key==="Escape"&&(t.stopPropagation(),this.requestClose())}onComposerKeydown(t){t.key==="Enter"&&!t.shiftKey&&!t.isComposing&&(t.preventDefault(),this.send(this.draft))}onLogScroll(t){let s=t.currentTarget;this.stickToBottom=s.scrollHeight-s.scrollTop-s.clientHeight<nt}renderMessage(t){let s=t.text===""&&this.busy;return y`<div class=${He({message:!0,[t.role]:!0,failed:t.failed===!0})}>
-      <span class="sr-only">${t.role==="visitor"?u.visitorSaid:u.koraSaid} </span>
-      ${s?y`<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>`:y`<span class="text">${t.text}</span>`}
-    </div>`}renderChips(){return this.messages.length!==1||this.busy?m:y`<ul class="chips" aria-label=${u.chipsLabel}>
-      ${u.chips.map(t=>y`<li><button class="chip" type="button" @click=${()=>{this.send(t)}}>${t}</button></li>`)}
-    </ul>`}render(){let t=this.draft.trim()!==""&&!this.busy;return y`
+  </svg>`;function uo(i,t=document.baseURI){let e=i.path;if(typeof e!="string"||!e.startsWith("/")||e.startsWith("//")||e.includes("\\"))return null;try{let o=new URL(e,t);return o.origin===new URL(t).origin?o.href:null}catch{return null}}var Ce=class extends V{constructor(){super();this.responder=qe();this.backend=null;this.actions=null;this.onClose=()=>{};this.context={};this.voice=null;this.demo=null;this.nextId=1;this.controller=null;this.stickToBottom=!0;this.sessionStarted=!1;this.onVisible=()=>{document.visibilityState==="visible"&&this.syncFromServer()};this.onVoiceState=(e,o)=>{this.voiceState=e,this.voiceFailure=o??"",this.demo?.setVoice(e==="live"||e==="connecting"),clearInterval(this.poll),e==="live"?(this.announcement=l.voiceListening,this.poll=setInterval(()=>{this.syncFromServer()},2e3)):(e==="idle"||e==="failed")&&(this.muted=!1,this.syncFromServer())};this.open=!1,this.demoUrl="/demo/",this.demoMode=!0,this.messages=[{id:0,role:"kora",text:l.greeting}],this.draft="",this.busy=!1,this.announcement="",this.chips=null,this.status="",this.sessionFailed=!1,this.challenge="off",this.challengeFailed=!1,this.confirmingDelete=!1,this.noticeOpen=!1,this.voiceState="idle",this.voiceFailure="",this.consenting=!1,this.muted=!1,this.memoryOffer=null,this.memoryPanel=null,this.demoActive=!1}static{this.properties={open:{type:Boolean,reflect:!0},demoUrl:{type:String},demoMode:{type:Boolean},messages:{state:!0},draft:{state:!0},busy:{state:!0},announcement:{state:!0},chips:{state:!0},status:{state:!0},sessionFailed:{state:!0},challenge:{state:!0},challengeFailed:{state:!0},confirmingDelete:{state:!0},noticeOpen:{state:!0},voiceState:{state:!0},voiceFailure:{state:!0},consenting:{state:!0},muted:{state:!0},memoryOffer:{state:!0},memoryPanel:{state:!0},demoActive:{state:!0}}}static{this.styles=Pt}connectedCallback(){super.connectedCallback(),document.addEventListener("visibilitychange",this.onVisible)}disconnectedCallback(){document.removeEventListener("visibilitychange",this.onVisible),clearInterval(this.poll),this.voice?.destroy(),this.controller?.abort(),this.demo?.destroy(),this.backend?.destroy(),this.actions?.destroy?.(),super.disconnectedCallback()}async focusComposer(){await this.updateComplete,this.renderRoot.querySelector("textarea")?.focus()}updated(e){e.has("open")&&this.open&&(this.focusComposer(),this.startSession());let o=this.renderRoot.querySelector(".log");o&&(e.has("messages")||e.has("chips"))&&this.stickToBottom&&(o.scrollTop=o.scrollHeight);let r=this.renderRoot.querySelector("textarea");r&&(r.style.height="auto",r.style.height=`${Math.min(r.scrollHeight,140)}px`)}fromServer(e){return{id:this.nextId++,serverId:e.id,role:e.role==="user"?"visitor":"kora",text:e.text,sources:e.sources,outcome:e.outcome,rating:e.rating,reasoned:e.rating==="down"}}async startSession(e=!1){if(!(!this.backend||this.sessionStarted&&!e)){this.sessionStarted=!0,this.sessionFailed=!1;try{let o=await this.backend.start(this.context);if(this.memoryOffer=o.memoryOffer,o.messages.length){this.messages=o.messages.map(a=>this.fromServer(a));let n=[...o.messages].reverse().find(a=>a.role==="assistant");this.chips=n&&n.chips.length?n.chips:null}o.pendingActions.length&&await this.actions?.run(o.pendingActions,"now"),await this.actions?.onSession?.();let r=this.openFlag(),s=o.demo;s&&["starting","live","paused"].includes(s.state)&&!this.demo?this.attachDemo(s):!this.demo&&r&&(this.setOpenFlag(!1),this.requestClose())}catch(o){this.sessionStarted=!1,this.sessionFailed=!0,this.challengeFailed=o instanceof D||o instanceof U&&o.status===401}}}async openChallenge(){return this.challenge="checking",await this.updateComplete,this.renderRoot.querySelector(".challenge-box")}challengeInteractive(){this.challenge="interactive"}closeChallenge(){this.challenge="off"}async syncFromServer(){if(!this.backend||this.busy&&this.voiceState!=="live"||!this.sessionStarted||this.backend.chatId===null)return;let e=[...this.messages].reverse().find(o=>o.serverId)?.serverId;try{let o=await this.backend.chat(e),r=new Set(this.messages.map(n=>n.serverId)),s=o.messages.filter(n=>!r.has(n.id));s.length&&(this.messages=[...this.messages,...s.map(n=>this.fromServer(n))]),o.pendingActions.length&&await this.actions?.run(o.pendingActions,"now")}catch{}}collapse(){this.requestClose()}addNote(e){this.messages=[...this.messages,{id:this.nextId++,role:"kora",text:e}]}addLinks(e){let o=[...this.messages].reverse().find(s=>s.role==="kora");if(!o)return;let r=e.map((s,n)=>({id:`l${n}`,title:s.title,url:"",path:s.path}));this.messages=this.messages.map(s=>s.id===o.id?{...s,sources:[...s.sources??[],...r]}:s)}announce(e){this.announcement=e}async startDemo(e){try{await this.mountDemo((o,r)=>o.startDemo(r,e))}catch(o){o instanceof U&&o.status===404||this.backend?.patchAction(e.id,"failed").catch(()=>{}),this.addNote(l.demoFailed)}}async attachDemo(e){try{await this.mountDemo((o,r)=>o.attachDemo(r,e))}catch{this.setOpenFlag(!1)}}async mountDemo(e){if(!this.backend)return;this.demo?.destroy(),this.demo=null,this.demoActive=!0,await this.updateComplete;let o=this.renderRoot.querySelector(".demo-slot");try{if(!o)throw new Error("no slot");let r=await import("./demo-KQIWG7WH.js"),s=(globalThis.devicePixelRatio??1)>=1.5?2:1;this.demo=await e(r,{backend:this.backend,slot:o,dpr:s,reduced:globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches===!0,runAction:n=>{this.actions?.run([n],"after-done")},...Ye()?{hear:()=>{this.consenting=!0}}:{},onEnded:()=>{this.setOpenFlag(!1),this.syncFromServer()},onClosed:()=>{this.demo=null,this.demoActive=!1,this.setOpenFlag(!1)}}),this.setOpenFlag(!0),this.demo?.setVoice(this.voiceState==="live"||this.voiceState==="connecting")}catch(r){throw this.demo=null,this.demoActive=!1,r}}openFlag(){try{return globalThis.localStorage.getItem(Ee)===je}catch{return!1}}setOpenFlag(e){if(this.backend)try{e?globalThis.localStorage.setItem(Ee,je):this.openFlag()&&globalThis.localStorage.removeItem(Ee)}catch{}}endDemo(){let e=this.demo;this.setOpenFlag(!1),e&&(this.demo=null,this.demoActive=!1,e.stop().catch(()=>{}).finally(()=>e.destroy()))}async startCall(){if(this.consenting=!1,!this.backend)return;await this.startSession();let e=this.renderRoot.querySelector("audio");e&&(this.voice??=Tt({backend:this.backend,audio:e,context:()=>this.context,onState:this.onVoiceState}),await this.voice.start())}toggleMute(){this.muted=!this.muted,this.voice?.setMuted(this.muted)}setReply(e,o){this.messages=this.messages.map(r=>r.id===e?{...r,...o}:r)}async send(e){let o=e.trim();if(o===""||this.busy)return;this.backend&&(this.sessionFailed||!this.sessionStarted)&&await this.startSession(!0),this.memoryOffer=null,this.memoryPanel=null;let r=this.messages,s={id:this.nextId++,role:"kora",text:""};this.messages=[...r,{id:this.nextId++,role:"visitor",text:o},s],this.draft="",this.chips=[],this.busy=!0,this.status="",this.announcement=l.replying,this.stickToBottom=!0;let n=new AbortController;this.controller=n;let a="",c="",u=[];try{for await(let h of this.responder.reply({text:o,history:r,context:this.context},n.signal))typeof h=="string"?(a+=h,this.status="",this.setReply(s.id,{text:a})):(u=this.handleEvent(h,s.id,u),h.type==="error"&&(c=h.code));if(a===""){let h=n.signal.aborted,p=h?l.stopped:c==="TIMEOUT"?l.timeout:l.replyFailed;this.setReply(s.id,{text:p,failed:!h}),a=p}else u.length&&await this.actions?.run(u,"after-done")}catch(h){if(!n.signal.aborted){let p=h instanceof U&&h.code==="TURN_IN_PROGRESS";this.setReply(s.id,{text:p?l.busyTurn:l.replyFailed,failed:!0}),a=p?l.busyTurn:l.replyFailed}}finally{this.announcement=a,this.busy=!1,this.status="",this.controller=null}this.focusComposer()}handleEvent(e,o,r){switch(e.type){case"status":return this.status=l.status[e.phase]??"",r;case"sources":return this.setReply(o,{sources:e.sources}),r;case"chips":return this.chips=e.chips,r;case"actions":return this.actions?.run(e.actions,"now"),e.actions;case"done":return this.setReply(o,{serverId:e.messageId,outcome:e.outcome}),r;case"error":return r;default:return r}}stop(){this.controller?.abort()}requestClose(){this.endDemo(),this.open=!1,this.onClose()}async forget(){this.confirmingDelete=!1,this.controller?.abort();try{await this.backend?.forget()}catch{}this.messages=[{id:this.nextId++,role:"kora",text:l.greeting}],this.chips=null,this.announcement=l.forgotten,this.sessionStarted=!1,await this.startSession()}topics(e){return new Intl.ListFormat("en").format([...new Set([...e.pages.map(o=>o.title),...e.modules])].slice(0,3))}async remember(e){let o=this.memoryOffer;try{let r=await this.backend?.memory(e);this.memoryPanel=this.memoryPanel&&r?r:null,o&&(this.memoryOffer=null,this.addNote(e==="yes"?l.memoryOn:l.memoryOff))}catch{}}async toggleMemoryPanel(){if(this.memoryPanel){this.memoryPanel=null;return}try{this.memoryPanel=await this.backend?.memory("read")??null}catch{}}async notYou(){this.controller?.abort(),this.backend?.notYou(),this.memoryOffer=null,this.memoryPanel=null,this.messages=[{id:this.nextId++,role:"kora",text:l.greeting}],this.chips=null,this.sessionStarted=!1,await this.startSession()}renderMemory(){if(!this.backend)return x;let e=(a,c,u)=>$`<button class=${a} type="button" @click=${u}>${c}</button>`,o=this.memoryOffer;if(o&&!this.memoryPanel&&this.messages.length===1&&!this.busy&&this.voiceState==="idle")return $`<div class="memory" role="group" aria-label=${l.memoryLabel}>
+        <p>${l.memoryWelcome.replace("{topics}",this.topics(o))}</p>
+        <div>${e("primary",l.memoryYes,()=>{this.remember("yes")})} ${e("link",l.memoryFresh,()=>{this.remember("no")})}
+        ${e("link",l.memoryForgetMe,()=>{this.forget()})} ${e("link",l.notYou,()=>{this.notYou()})}</div>
+      </div>`;let r=this.memoryPanel;if(!r)return x;let s=r.profile,n=r.state==="off"?[l.memoryIsOff]:s&&(s.pages.length||s.modules.length)?[`${l.memoryLooked}: ${this.topics(s)}.`,l.memoryStat.replace("{stage}",l.memoryStage[s.stage]).replace("{visits}",String(s.visits))]:[l.memoryNone];return $`<div class="memory" role="group" aria-label=${l.memoryLabel}>
+      ${n.map(a=>$`<p>${a}</p>`)}
+      <div>${r.state==="none"?x:$`${r.state==="off"?e("primary",l.memoryTurnOn,()=>{this.remember("yes")}):$`${e("link",l.memoryForgetThis,()=>{this.remember("clear")})} ${e("link",l.memoryTurnOff,()=>{this.remember("no")})}`}`}
+      ${e("link",l.notYou,()=>{this.notYou()})}</div>
+    </div>`}onPanelKeydown(e){e.key==="Escape"&&(e.stopPropagation(),this.requestClose())}onComposerKeydown(e){e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&(e.preventDefault(),this.send(this.draft))}onLogScroll(e){let o=e.currentTarget;this.stickToBottom=o.scrollHeight-o.scrollTop-o.clientHeight<co}renderSources(e){let o=(e.sources??[]).map(r=>({s:r,href:uo(r)})).filter(r=>r.href!==null);return o.length?$`<ul class="sources" aria-label=${l.sourcesLabel}>
+      ${o.map(({s:r,href:s})=>$`<li><a href=${s}>${r.title}</a></li>`)}
+    </ul>`:x}async rate(e,o,r){if(!this.backend||!e.serverId)return;let s={rating:e.rating,reasoned:e.reasoned};this.setReply(e.id,{rating:o,reasoned:o==="up"||r!==void 0});try{await this.backend.rate(e.serverId,o,r),(o==="up"||r!==void 0)&&(this.announcement=l.thanks)}catch{this.setReply(e.id,s)}}renderRate(e){if(!this.backend||e.role!=="kora"||!e.serverId||!e.outcome||e.failed)return x;let o=(r,s)=>$`<button type="button" aria-pressed=${e.rating===r} @click=${()=>{this.rate(e,r)}}>${s}</button>`;return $`<div class="rate" role="group" aria-label=${l.rateLabel}>${o("up",l.rateUp)}${o("down",l.rateDown)}</div>
+      ${e.rating==="down"&&!e.reasoned?$`<div class="rate" role="group" aria-label=${l.reasonLabel}>${l.reasons.map(([r,s])=>$`<button type="button" @click=${()=>{this.rate(e,"down",r)}}>${s}</button>`)}</div>`:x}`}renderMessage(e){let o=e.text===""&&this.busy;return $`<div class=${Be({message:!0,[e.role]:!0,failed:e.failed===!0})}>
+      <span class="sr-only">${e.role==="visitor"?l.visitorSaid:l.koraSaid} </span>
+      ${o?$`${this.status?$`<span class="status">${this.status}</span>`:x}<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>`:$`<span class="text">${e.text}</span>`}
+      ${this.renderSources(e)}${this.renderRate(e)}
+    </div>`}renderChips(){if(this.busy)return x;let o=this.messages.length===1&&this.chips===null?l.chips:this.chips;return!o||!o.length?x:$`<ul class="chips" aria-label=${l.chipsLabel}>
+      ${o.map(r=>$`<li><button class="chip" type="button" @click=${()=>{this.send(r)}}>${r}</button></li>`)}
+    </ul>`}renderVoice(){if(!this.backend)return x;if(this.consenting)return $`<div class="voice-notice" role="group" aria-label=${l.voiceTitle}>
+        <p>${l.voiceNotice}</p>
+        <div><button class="primary" type="button" @click=${()=>{this.startCall()}}>${l.voiceStart}</button>
+        <button class="link" type="button" @click=${()=>this.consenting=!1}>${l.voiceCancel}</button></div>
+      </div>`;if(this.voiceState==="connecting")return $`<p class="voice-bar" role="status">${l.voiceConnecting}</p>`;if(this.voiceState==="live")return $`<div class="voice-bar" role="group" aria-label=${l.voiceListening}>
+        <span class="live-dot" aria-hidden="true"></span><span>${l.voiceListening}</span>
+        <button class="link" type="button" aria-pressed=${this.muted?"true":"false"} @click=${this.toggleMute}>${this.muted?l.unmute:l.mute}</button>
+        <button class="link end" type="button" @click=${()=>{this.voice?.end()}}>${l.endCall}</button>
+      </div>`;if(this.voiceState==="failed"){let e=this.voiceFailure==="mic"?l.voiceMic:this.voiceFailure==="lost"?l.voiceLost:l.voiceConnect;return $`<p class="voice-bar error" role="alert">${e}</p>`}return x}renderFooter(){return $`<div class="foot">
+      <button class="link note-toggle" type="button" aria-expanded=${this.noticeOpen?"true":"false"} aria-controls="kora-notice" @click=${()=>this.noticeOpen=!this.noticeOpen}>
+        ${l.noticeShort}
+      </button>
+      ${this.backend?this.confirmingDelete?$`<p class="confirm" role="alert">
+              ${l.forgetConfirm}
+              <button class="link" type="button" @click=${()=>{this.forget()}}>${l.forgetYes}</button>
+              <button class="link" type="button" @click=${()=>this.confirmingDelete=!1}>${l.forgetNo}</button>
+            </p>`:$`<span class="foot-links"><button class="link" type="button" @click=${()=>this.confirmingDelete=!0}>${l.forget}</button>
+            <button class="link" type="button" aria-expanded=${this.memoryPanel?"true":"false"} @click=${()=>{this.toggleMemoryPanel()}}>${l.memoryLabel}</button></span>`:x}
+      <p class="notice" id="kora-notice" ?hidden=${!this.noticeOpen}>${this.backend?l.notice:l.demoNotice}</p>
+    </div>`}render(){let e=this.draft.trim()!==""&&!this.busy;return $`
       <section
-        class="panel"
+        class=${Be({panel:!0,touring:this.demoActive})}
         role="dialog"
         aria-modal="false"
-        aria-label=${u.dialogLabel}
+        aria-label=${l.dialogLabel}
         @keydown=${this.onPanelKeydown}
       >
-        <header>
+        <div class="head">
           <div class="title">
-            <span class="logo" aria-hidden="true">${X(I.spark,18)}</span>
-            <h2>${u.title}</h2>
-            <span class="badge">${u.badge}</span>
+            <span class="logo" aria-hidden="true">${ce(le.logo,16)}</span>
+            <h2>${l.title}</h2>
+            <span class="badge">${l.badge}</span>
           </div>
           <div class="actions">
-            <a class="demo" href=${this.demoUrl}>${u.bookDemo}</a>
-            <button class="icon-button" type="button" aria-label=${u.close} @click=${this.requestClose}>
-              ${X(I.close)}
+            <a class="demo" href=${this.demoUrl}>${l.bookDemo}</a>
+            <button class="icon-button" type="button" aria-label=${l.close} @click=${this.requestClose}>
+              ${ce(le.close)}
             </button>
           </div>
-        </header>
-        ${this.demoMode?y`<p class="banner">${u.demoMode}</p>`:m}
+        </div>
+        ${this.demoMode?$`<p class="banner">${l.demoMode}</p>`:x}
+        ${this.sessionFailed?$`<p class="banner error" role="alert">
+              ${this.challengeFailed?l.challengeFailed:l.sessionFailed} <button class="link" type="button" @click=${()=>{this.startSession(!0)}}>${l.retry}</button>
+            </p>`:x}
+        ${this.challenge==="off"?x:$`<div class="challenge" role="status">
+              <p>${this.challenge==="interactive"?l.challengeInteractive:l.challengeChecking}</p>
+              <div class=${this.challenge==="interactive"?"challenge-box seen":"challenge-box"}></div>
+            </div>`}
+        ${this.demoActive?$`<div class="demo-slot"></div>`:x}
         <div class="log" role="log" aria-live="off" aria-busy=${this.busy?"true":"false"} @scroll=${this.onLogScroll}>
-          ${De(this.messages,s=>s.id,s=>this.renderMessage(s))} ${this.renderChips()}
+          ${_t(this.messages,o=>o.id,o=>this.renderMessage(o))} ${this.renderChips()}
         </div>
         <div class="sr-only" role="status" aria-live="polite">${this.announcement}</div>
+        <audio hidden></audio>
+        ${this.renderVoice()}
+        ${this.renderMemory()}
         <form
-          @submit=${s=>{s.preventDefault(),this.send(this.draft)}}
+          @submit=${o=>{o.preventDefault(),this.send(this.draft)}}
         >
           <textarea
             rows="1"
-            aria-label=${u.composerLabel}
-            placeholder=${u.composerPlaceholder}
+            aria-label=${l.composerLabel}
+            placeholder=${this.voiceState==="live"?l.onCall:l.composerPlaceholder}
+            ?disabled=${this.voiceState==="live"||this.voiceState==="connecting"}
             .value=${this.draft}
-            @input=${s=>this.draft=s.target.value}
+            @input=${o=>this.draft=o.target.value}
             @keydown=${this.onComposerKeydown}
           ></textarea>
-          ${this.busy?y`<button class="send" type="button" aria-label=${u.stop} @click=${this.stop}>
-                ${X(I.stop)}
-              </button>`:y`<button class="send" type="submit" aria-label=${u.send} ?disabled=${!t}>
-                ${X(I.send)}
+          ${this.backend&&Ye()&&this.voiceState!=="live"&&this.voiceState!=="connecting"?$`<button class="mic" type="button" aria-label=${l.talk} @click=${()=>this.consenting=!0}>${ce(po)}</button>`:x}
+          ${this.busy?$`<button class="send" type="button" aria-label=${l.stop} @click=${this.stop}>
+                ${ce(le.stop)}
+              </button>`:$`<button class="send" type="submit" aria-label=${l.send} ?disabled=${!e}>
+                ${ce(le.send)}
               </button>`}
         </form>
-        <p class="notice">${u.notice}</p>
+        ${this.renderFooter()}
       </section>
-    `}};customElements.get(Z)||customElements.define(Z,ee);function is(o,e){let t=document.createElement(Z);return t.demoUrl=fe(e.demoUrl,document.baseURI)??new URL("/demo/",document.baseURI).href,t.onClose=e.onClose,t.context=e.context??{},e.responder&&(t.responder=e.responder,t.demoMode=!1),o.append(t),{open:()=>{t.open=!0},close:()=>{t.open=!1},destroy:()=>{t.remove()},setContext:s=>{t.context=s}}}export{ee as KoraWidget,ue as createPlaceholderResponder,is as mount};
+    `}};customElements.get(Pe)||customElements.define(Pe,Ce);var ho=i=>typeof i=="object"&&i!==null&&typeof i.visitorId=="string"&&(i.chatId===null||typeof i.chatId=="string");function Ct(i=()=>window.localStorage){let t=null,e=!0;return{get persistent(){return e},read(){try{let o=i().getItem(Te);if(o===null)return t;let r=JSON.parse(o);return ho(r)?r:t}catch{return e=!1,t}},write(o){t=o;try{i().setItem(Te,JSON.stringify(o))}catch{e=!1}},clear(){t=null;try{i().removeItem(Te)}catch{e=!1}}}}function Ur(i,t){let e=document.createElement(Pe);if(e.demoUrl=he(t.demoUrl,document.baseURI)??new URL("/demo/",document.baseURI).href,e.onClose=t.onClose,e.context=t.context??{},t.responder)e.responder=t.responder,e.demoMode=!1;else if(he(t.apiUrl,document.baseURI)){let o=he(t.apiUrl,document.baseURI),r={open:()=>e.openChallenge(),interactive:()=>e.challengeInteractive(),close:()=>e.closeChallenge()},s=Ge({apiUrl:o,store:Ct(),botChallenge:Ze({apiUrl:o,box:r})});e.backend=s,e.responder=Je(s),e.demoMode=!1;let n=tt({backend:s,announce:a=>e.announce(a),note:a=>e.addNote(a),offer:a=>e.addLinks(a),afterPrefill:()=>e.collapse()});e.actions=ot(n,a=>{e.startDemo(a)})}return i.append(e),{open:()=>{e.open=!0},close:()=>{e.open=!1},destroy:()=>{e.remove()},setContext:o=>{e.context=o}}}export{Ce as KoraWidget,qe as createPlaceholderResponder,Ur as mount};
